@@ -1,0 +1,161 @@
+Model versions: 1071   Benchmarks: 69
+Observed version x benchmark cells: 5708 of 73899 (7.7%)
+Versions without a model group in model_metadata (own group): 152
+Versions without any release date: 10
+Cells with >1 raw row (max kept): 368; spread >0.05: 128
+
+Model groups (versions collapsed, best score kept): 529; cells observed 11.4%
+Benchmarks per model group: median 5, 75th pct 11, 90th pct 20, max 36
+
+                                                  category  n_model_groups median_model_date  partners_joint_ge20  score_min  score_max
+benchmark                                                                                                                              
+GPQA diamond                                       Science             237        2025-10-02                   43       0.09       0.97
+OTIS Mock AIME 2024-2025                              Math             221        2025-12-01                   43       0.00       1.00
+DTBench                                          Reasoning             184        2026-04-20                   41       0.42       0.99
+CritPt                                             Science             163        2026-06-30                   36       0.00       0.36
+LMCA                                               Science             146        2026-06-09                   38       0.03       0.71
+SciCode                                             Coding             139        2026-07-09                   29       0.11       0.68
+WeirdML                                             Coding             130        2025-11-09                   38       0.02       0.94
+MMLU                                             Knowledge             128        2024-02-04                   14       0.25       0.88
+SimpleBench                                      Reasoning             108        2025-12-11                   37       0.11       0.95
+ARC-AGI                                 Abstract reasoning             104        2026-07-09                   38       0.00       0.98
+SimpleQA Verified                                Knowledge             104        2026-05-28                   31       0.06       0.94
+Chess Puzzles                                    Reasoning             104        2026-04-28                   32       0.00       0.83
+ARC-AGI-2                               Abstract reasoning             102        2026-07-09                   37       0.00       0.96
+FrontierMath-Tiers-1-3-v2-Private                     Math             101        2026-04-23                   31       0.00       0.95
+MATH level 5                                          Math              94        2024-11-09                   18       0.03       0.98
+Mystery Game Puzzles                             Reasoning              93        2026-05-19                   28       0.02       0.95
+ProofBench                                            Math              84        2026-07-09                   28       0.00       1.00
+FrontierMath-Tier-4-v2-Private                        Math              83        2026-07-22                   26       0.00       1.00
+GSM8K                                                 Math              83        2023-09-17                    7       0.00       0.94
+Winogrande                                     Commonsense              77        2023-09-19                    8       0.52       0.89
+ARC AI2                                          Knowledge              76        2023-09-11                    9       0.23       0.95
+HellaSwag                                      Commonsense              75        2023-05-17                    9       0.40       0.95
+FrontierMath-2025-02-28-Private                       Math              70        2025-08-07                   30       0.00       0.52
+APEX-Agents                                        Agentic              67        2026-08-26                   25       0.04       0.84
+PIQA                                           Commonsense              59        2023-07-01                    9       0.66       0.89
+Fiction.LiveBench                             Long context              57        2025-04-28                   14       0.25       0.97
+FrontierMath-Tier-4-2025-07-01-Private                Math              55        2025-11-24                   23       0.00       0.48
+Aider polyglot                                      Coding              54        2025-04-09                   15       0.04       0.88
+VideoMME                                            Vision              50        2024-08-20                    0       0.38       0.80
+Furniture Assembly                                 Spatial              48        2026-09-06                   23       0.15       0.91
+FrontierCode                                        Coding              46        2026-07-15                   20       0.08       0.55
+LiveBench                                            Mixed              46        2024-12-12                    5       0.22       0.82
+BBH                                              Reasoning              46        2023-09-17                    7       0.28       0.89
+HLE                                              Knowledge              46        2025-08-03                   19       0.03       0.55
+Terminal Bench                                     Agentic              45        2025-11-13                   12       0.03       0.85
+GeoBench                                            Vision              45        2025-05-20                   18       0.34       0.89
+MirrorCode                                          Coding              45        2026-08-22                   21       0.04       0.98
+Lech Mazur Writing                                 Writing              44        2025-04-09                   13       0.60       0.86
+OpenBookQA                                       Knowledge              42        2023-05-04                    6       0.22       0.88
+EnigmaEval                                       Reasoning              41        2025-05-22                   19       0.00       0.39
+METR Time Horizons                                 Agentic              39        2025-05-04                    8       0.10       0.85
+TriviaQA                                         Knowledge              38        2023-07-18                    7       0.45       0.88
+EBR-bench                                        Reasoning              38        2026-08-22                   20       0.02       0.98
+Balrog                                             Agentic              37        2025-01-20                    4       0.04       0.68
+SWE-Bench verified                                  Coding              32        2026-01-27                   15       0.31       0.83
+GSO-Bench                                           Coding              30        2025-11-13                   17       0.00       0.88
+VPCT                                                Vision              28        2025-08-05                    8       0.30       0.91
+WeirdML v3                                          Coding              27        2026-09-21                   18       0.04       0.65
+FrontierSWE                                         Coding              27        2026-09-02                   17       0.04       0.70
+DeepSWE                                             Coding              26        2026-07-09                   17       0.12       0.74
+LAMBADA                                           Language              26        2023-06-23                    5       0.54       0.87
+Surface Evolver Bench                              Science              26        2026-06-12                    9       0.16       0.95
+PostTrainBench                                     Agentic              24        2026-08-14                   18       0.18       0.45
+DeepResearch Bench                                 Agentic              24        2025-12-11                    9       0.35       0.55
+ScienceQA                                        Knowledge              23        2024-01-04                    0       0.36       0.91
+Cybench                                              Cyber              21        2025-02-25                    0       0.05       0.93
+CL-bench                                      Long context              20        2025-12-11                    0       0.11       0.28
+Remote Labor Index                                 Agentic              19        2026-06-09                    0       0.01       0.41
+SpireClimb                                         Agentic              18        2026-10-24                    0       0.00       0.51
+The Agent Company                                  Agentic              14        2024-11-26                    0       0.01       0.43
+CL-bench Life                                 Long context              14        2026-02-16                    0       0.06       0.22
+CadEval                                             Coding              14        2025-02-02                    0       0.12       0.74
+CursorBench                                         Coding              12        2026-09-28                    0       0.41       0.65
+ANLI                                              Language              11        2023-12-12                    0       0.35       0.58
+GDPval                                             Agentic              11        2025-08-05                    0       0.10       0.50
+ExploitBench                                         Cyber               9        2026-04-07                    0       0.13       0.74
+OSWorld                                            Agentic               9        2025-05-22                    0       0.05       0.72
+OSWorld 2.0                                        Agentic               9        2026-06-01                    0       0.03       0.31
+SuperGLUE                                         Language               3        2019-10-23                    0       0.72       0.89
+
+Benchmarks per model group, by release year:
+      count  median  max
+year                    
+2019      3     1.0    6
+2020      4     2.0    3
+2021      5     5.0    6
+2022     15     5.0   11
+2023     72     6.0   12
+2024    147     3.0   22
+2025    142     4.0   36
+2026    141    11.0   36
+
+By developer (top 10):
+                 count  median
+developer                     
+OpenAI              70    11.0
+Alibaba             57     6.0
+Google DeepMind     47     9.0
+Meta AI             32    10.0
+Mistral AI          31     5.0
+Anthropic           30    23.5
+DeepSeek            26     5.5
+xAI                 14    11.5
+Microsoft           10     5.0
+Z.ai (Zhipu AI)     10    12.0
+
+By accessibility:
+                               count  median
+accessibility                               
+API access                       183    10.0
+Hosted access (no API)             7     3.0
+Limited access                     1     2.0
+Open weights (non-commercial)     20     5.0
+Open weights (restricted use)     73     6.0
+Open weights (unrestricted)      128     5.0
+Unreleased                         9     5.0
+unknown                          108     1.0
+
+Complete-case trade-off (greedy):
+       start  k  complete_models                             added
+GPQA diamond  1              237                      GPQA diamond
+GPQA diamond  2              214          OTIS Mock AIME 2024-2025
+GPQA diamond  3              145                           DTBench
+GPQA diamond  4              119                              LMCA
+GPQA diamond  5               87                            CritPt
+GPQA diamond  6               82                           SciCode
+GPQA diamond  7               58              Mystery Game Puzzles
+GPQA diamond  8               52                     Chess Puzzles
+GPQA diamond  9               50                 SimpleQA Verified
+GPQA diamond 10               47 FrontierMath-Tiers-1-3-v2-Private
+GPQA diamond 11               45    FrontierMath-Tier-4-v2-Private
+GPQA diamond 12               43                        ProofBench
+GPQA diamond 13               35                         ARC-AGI-2
+GPQA diamond 14               35                           ARC-AGI
+GPQA diamond 15               29                       APEX-Agents
+GPQA diamond 16               26                        MirrorCode
+GPQA diamond 17               24                Furniture Assembly
+GPQA diamond 18               22                      FrontierCode
+GPQA diamond 19               18                       SimpleBench
+GPQA diamond 20               13                        WeirdML v3
+        MMLU  1              128                              MMLU
+        MMLU  2               65                        Winogrande
+        MMLU  3               56                           ARC AI2
+        MMLU  4               43                         HellaSwag
+        MMLU  5               29                              PIQA
+        MMLU  6               23                        OpenBookQA
+        MMLU  7               15                          TriviaQA
+        MMLU  8               14                             GSM8K
+        MMLU  9               12                               BBH
+        MMLU 10               10                           LAMBADA
+        MMLU 11                4                         ScienceQA
+        MMLU 12                1                           DTBench
+        MMLU 13                0                        WeirdML v3
+        MMLU 14                0                           WeirdML
+        MMLU 15                0                          VideoMME
+        MMLU 16                0                              VPCT
+        MMLU 17                0                 The Agent Company
+        MMLU 18                0                    Terminal Bench
+        MMLU 19                0             Surface Evolver Bench
+        MMLU 20                0                         SuperGLUE

@@ -1,0 +1,185 @@
+{
+ "random_m1_mean_mae": 17.041,
+ "random_m1_corr_proxy_mae": 9.465,
+ "random_m1_ridge_mae": 9.486,
+ "random_m1_lowrank_k1_mae": 10.751,
+ "random_m1_lowrank_k3_mae": 13.227,
+ "random_m1_lowrank_k1_skill": 0.533,
+ "random_m1_lowrank_k1_cov80": 0.781,
+ "random_m1_lowrank_k1_width": 32.445,
+ "random_m3_mean_mae": 16.957,
+ "random_m3_corr_proxy_mae": 8.987,
+ "random_m3_ridge_mae": 9.445,
+ "random_m3_lowrank_k1_mae": 8.666,
+ "random_m3_lowrank_k3_mae": 8.923,
+ "random_m3_lowrank_k1_skill": 0.699,
+ "random_m3_lowrank_k1_cov80": 0.795,
+ "random_m3_lowrank_k1_width": 28.303,
+ "random_m8_mean_mae": 17.257,
+ "random_m8_corr_proxy_mae": 8.624,
+ "random_m8_ridge_mae": 12.886,
+ "random_m8_lowrank_k1_mae": 7.862,
+ "random_m8_lowrank_k3_mae": 7.048,
+ "random_m8_lowrank_k1_skill": 0.766,
+ "random_m8_lowrank_k1_cov80": 0.776,
+ "random_m8_lowrank_k1_width": 23.916,
+ "temporal_m1_mean_mae": 25.256,
+ "temporal_m1_corr_proxy_mae": 14.905,
+ "temporal_m1_ridge_mae": 15.007,
+ "temporal_m1_lowrank_k1_mae": 15.727,
+ "temporal_m1_lowrank_k3_mae": 21.015,
+ "temporal_m1_lowrank_k1_skill": 0.473,
+ "temporal_m1_lowrank_k1_cov80": 0.609,
+ "temporal_m1_lowrank_k1_width": 31.579,
+ "temporal_m3_mean_mae": 23.546,
+ "temporal_m3_corr_proxy_mae": 12.37,
+ "temporal_m3_ridge_mae": 17.063,
+ "temporal_m3_lowrank_k1_mae": 11.071,
+ "temporal_m3_lowrank_k3_mae": 11.457,
+ "temporal_m3_lowrank_k1_skill": 0.724,
+ "temporal_m3_lowrank_k1_cov80": 0.662,
+ "temporal_m3_lowrank_k1_width": 25.946,
+ "temporal_m8_mean_mae": 21.774,
+ "temporal_m8_corr_proxy_mae": 11.533,
+ "temporal_m8_ridge_mae": 21.261,
+ "temporal_m8_lowrank_k1_mae": 9.129,
+ "temporal_m8_lowrank_k3_mae": 7.783,
+ "temporal_m8_lowrank_k1_skill": 0.782,
+ "temporal_m8_lowrank_k1_cov80": 0.7,
+ "temporal_m8_lowrank_k1_width": 24.521,
+ "developer_m1_mean_mae": 18.991,
+ "developer_m1_corr_proxy_mae": 10.677,
+ "developer_m1_ridge_mae": 10.705,
+ "developer_m1_lowrank_k1_mae": 12.153,
+ "developer_m1_lowrank_k3_mae": 15.131,
+ "developer_m1_lowrank_k1_skill": 0.502,
+ "developer_m1_lowrank_k1_cov80": 0.723,
+ "developer_m1_lowrank_k1_width": 31.23,
+ "developer_m3_mean_mae": 19.024,
+ "developer_m3_corr_proxy_mae": 10.014,
+ "developer_m3_ridge_mae": 11.353,
+ "developer_m3_lowrank_k1_mae": 9.538,
+ "developer_m3_lowrank_k3_mae": 9.937,
+ "developer_m3_lowrank_k1_skill": 0.706,
+ "developer_m3_lowrank_k1_cov80": 0.74,
+ "developer_m3_lowrank_k1_width": 27.077,
+ "developer_m8_mean_mae": 18.487,
+ "developer_m8_corr_proxy_mae": 9.801,
+ "developer_m8_ridge_mae": 14.967,
+ "developer_m8_lowrank_k1_mae": 8.388,
+ "developer_m8_lowrank_k3_mae": 7.928,
+ "developer_m8_lowrank_k1_skill": 0.76,
+ "developer_m8_lowrank_k1_cov80": 0.74,
+ "developer_m8_lowrank_k1_width": 23.949,
+ "old_to_new_mean_mae": 17.353,
+ "old_to_new_mean_skill": 0.0,
+ "old_to_new_corr_proxy_mae": 11.097,
+ "old_to_new_corr_proxy_skill": 0.521,
+ "old_to_new_ridge_mae": 12.821,
+ "old_to_new_ridge_skill": 0.39,
+ "old_to_new_lowrank_k1_mae": 9.995,
+ "old_to_new_lowrank_k1_skill": 0.604,
+ "old_to_new_lowrank_k3_mae": 10.215,
+ "old_to_new_lowrank_k3_skill": 0.56,
+ "old_to_new_lowrank_k1_cov80": 0.778,
+ "select_random_m1_lowrank_k1_mae": 10.751,
+ "select_random_m3_lowrank_k1_mae": 8.666,
+ "select_random_m5_lowrank_k1_mae": 8.382,
+ "select_central_m1_lowrank_k1_mae": 10.472,
+ "select_central_m3_lowrank_k1_mae": 9.113,
+ "select_central_m5_lowrank_k1_mae": 8.87,
+ "select_diverse_m1_lowrank_k1_mae": 10.461,
+ "select_diverse_m3_lowrank_k1_mae": 9.109,
+ "select_diverse_m5_lowrank_k1_mae": 8.73,
+ "ranking_random_lowrank_k1": {
+  "m1": {
+   "< 5 points": 0.621,
+   "5-15 points": 0.79,
+   "> 15 points": 0.911
+  },
+  "m2": {
+   "< 5 points": 0.661,
+   "5-15 points": 0.827,
+   "> 15 points": 0.94
+  },
+  "m3": {
+   "< 5 points": 0.665,
+   "5-15 points": 0.845,
+   "> 15 points": 0.95
+  },
+  "m5": {
+   "< 5 points": 0.683,
+   "5-15 points": 0.848,
+   "> 15 points": 0.953
+  },
+  "m8": {
+   "< 5 points": 0.68,
+   "5-15 points": 0.86,
+   "> 15 points": 0.961
+  }
+ },
+ "ranking_gap_share_m3": {
+  "> 15 points": 0.498,
+  "5-15 points": 0.286,
+  "< 5 points": 0.216
+ },
+ "worst_benchmarks_m3": [
+  {
+   "label": "Creative Writing",
+   "mae_pts": 4.637,
+   "skill_vs_mean": 0.099
+  },
+  {
+   "label": "GeoBench",
+   "mae_pts": 11.485,
+   "skill_vs_mean": 0.185
+  },
+  {
+   "label": "MirrorCode",
+   "mae_pts": 15.615,
+   "skill_vs_mean": 0.295
+  },
+  {
+   "label": "SWE-bench Verified",
+   "mae_pts": 5.126,
+   "skill_vs_mean": 0.384
+  },
+  {
+   "label": "Fiction.LiveBench",
+   "mae_pts": 11.217,
+   "skill_vs_mean": 0.51
+  },
+  {
+   "label": "APEX-Agents",
+   "mae_pts": 8.512,
+   "skill_vs_mean": 0.568
+  }
+ ],
+ "best_benchmarks_m3": [
+  {
+   "label": "FrontierMath T1-3 v2",
+   "mae_pts": 8.571,
+   "skill_vs_mean": 0.794
+  },
+  {
+   "label": "HLE",
+   "mae_pts": 5.143,
+   "skill_vs_mean": 0.797
+  },
+  {
+   "label": "DTBench",
+   "mae_pts": 4.036,
+   "skill_vs_mean": 0.833
+  },
+  {
+   "label": "SciCode",
+   "mae_pts": 2.961,
+   "skill_vs_mean": 0.862
+  },
+  {
+   "label": "LMCA",
+   "mae_pts": 4.167,
+   "skill_vs_mean": 0.885
+  }
+ ]
+}

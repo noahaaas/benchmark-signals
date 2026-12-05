@@ -1,0 +1,213 @@
+"""Publication figures. Each function reads saved outputs only, so figures can be rebuilt without rerunning analyses.
+
+Usage: python -I src/figures.py [fig1|fig2|fig3|fig4|all]
+"""
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+
+sys.path.insert(0, str(Path(__file__).parent))
+from bench_info import category, short
+
+ROOT = Path(__file__).resolve().parents[1]
+T, F = ROOT / "outputs" / "tables", ROOT / "outputs" / "figures"
+F.mkdir(parents=True, exist_ok=True)
+
+# Palette (reference instance from the dataviz method): diverging blue <-> red, gray midpoint.
+INK, INK2, GRID, SURFACE = "#191919", "#666666", "#dddddd", "#ffffff"
+BLUE, BLUE_D, RED, RED_D, MID = "#257de0", "#0e3d7e", "#ec4647", "#9b1c1d", "#efefef"
+S1, S2, S3 = "#257de0", "#f47230", "#00b894"   # categorical slots 1-3 (all-pairs safe)
+DIV = LinearSegmentedColormap.from_list("div", [RED_D, RED, MID, BLUE, BLUE_D])
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": INK2,
+                     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.titlecolor": INK,
+                     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE})
+
+
+def save(fig, name):
+    for ext in ("png", "svg"):
+        fig.savefig(F / f"{name}.{ext}", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig1():
+    order = pd.read_csv(T / "stage_a_cluster_order.csv").benchmark.tolist()
+    raw = pd.read_csv(T / "stage_a_matrix_spearman_frontier.csv", index_col=0).loc[order, order]
+    pg = pd.read_csv(T / "stage_a_matrix_partial_g_frontier.csv", index_col=0).loc[order, order]
+    n = pd.read_csv(T / "stage_a_matrix_n_frontier.csv", index_col=0).loc[order, order]
+    summ = json.loads((T / "stage_a_summary_frontier.json").read_text())
+    labels = [short(b) for b in order]
+    fig, axes = plt.subplots(1, 2, figsize=(15, 7.6), gridspec_kw=dict(wspace=0.04))
+    panels = [(raw, f"A. Raw rank correlations (median {summ['median_spearman']:.2f})",
+               "Almost every pair moves together"),
+              (pg, f"B. After removing general capability (median {summ['median_partial_g']:.2f})",
+               "What is left: a few small families")]
+    for ax, (M, title, sub) in zip(axes, panels):
+        V = M.values.astype(float).copy()
+        np.fill_diagonal(V, np.nan)
+        im = ax.imshow(V, cmap=DIV, vmin=-1, vmax=1, interpolation="nearest")
+        miss = np.isnan(V) & ~np.eye(len(V), dtype=bool)
+        yy, xx = np.where(miss)
+        ax.scatter(xx, yy, marker="x", s=10, c="#b0b0b0", linewidths=0.6)
+        ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels, rotation=90, fontsize=7)
+        ax.set_yticks(range(len(labels)))
+        ax.set_yticklabels(labels if ax is axes[0] else [], fontsize=7)
+        ax.tick_params(length=0)
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.set_title(f"{title}\n", loc="left", fontsize=10.5, fontweight="bold")
+        ax.text(0, -1.2, sub, fontsize=9, color=INK2)
+    cax = fig.add_axes([0.915, 0.30, 0.008, 0.4])
+    cb = fig.colorbar(im, cax=cax); cb.outline.set_visible(False)
+    cb.set_label("Spearman correlation across models", color=INK2, fontsize=8); cb.ax.tick_params(labelsize=7, length=0)
+    fig.suptitle("Thirty benchmarks, how many independent signals?", x=0.125, y=1.0, ha="left", fontsize=14, fontweight="bold")
+    fig.text(0.125, -0.06,
+             f"{summ['models']} model families released 2025-26, Epoch AI Benchmarking Hub (Dec 2026). Each cell is one benchmark pair, "
+             f"computed on the models that have both scores (median n = {summ['median_pair_n']:.0f}). "
+             "× = fewer than 10 shared models.\nPanel B controls for a general-capability score estimated from the other 28 benchmarks. "
+             "Order: hierarchical clustering of panel B.",
+             fontsize=7.5, color=INK2)
+    save(fig, "fig1_overlap")
+
+
+def fig2():
+    c = pd.read_csv(T / "stage_c_lowrank_k1.csv")
+    c["uniq"] = 1 - c.heldout_r2_own
+    c["u_lo"], c["u_hi"] = 1 - c.heldout_r2_own_hi, 1 - c.heldout_r2_own_lo
+    c = c.sort_values("uniq")
+    y = np.arange(len(c))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 8.6), sharey=True, gridspec_kw=dict(wspace=0.08, width_ratios=[1.2, 1]))
+    a1.barh(y, c.uniq.clip(lower=0), height=0.6, color=S1)
+    a1.errorbar(c.uniq, y, xerr=[c.uniq - c.u_lo, c.u_hi - c.uniq], fmt="none", ecolor=INK2, elinewidth=0.8, capsize=0)
+    a1.set_yticks(y); a1.set_yticklabels([f"{l}  (n={n})" for l, n in zip(c.label, c.n_models)], fontsize=8)
+    a1.set_xlim(0, 1.25); a1.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    a1.set_xlabel("Share of the benchmark's variation NOT predicted\nby the shared dimension (1 − held-out R²)")
+    a1.set_title("A. How distinctive is each benchmark?", loc="left", fontsize=10.5, fontweight="bold")
+    s = 100  # show incremental value in hundredths of a standard deviation
+    a2.barh(y, c.delta_rmse_others * s, height=0.6, color=S2)
+    a2.errorbar(c.delta_rmse_others * s, y, xerr=[(c.delta_rmse_others - c.delta_rmse_lo) * s, (c.delta_rmse_hi - c.delta_rmse_others) * s],
+                fmt="none", ecolor=INK2, elinewidth=0.8, capsize=0)
+    a2.axvline(0, color=INK2, lw=0.8)
+    a2.set_xlabel("Increase in prediction error for the OTHER 29 benchmarks\nwhen this one is removed (hundredths of an SD)")
+    a2.set_title("B. How much does it help predict the rest?", loc="left", fontsize=10.5, fontweight="bold")
+    for ax in (a1, a2):
+        ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
+    fig.suptitle("Beyond general capability: which benchmarks contribute something different?", x=0.02, y=0.955, ha="left",
+                 fontsize=13, fontweight="bold")
+    fig.text(0.02, -0.035,
+             "One-dimensional low-rank model fitted to observed scores only; held-out cells from 10-fold cross-validation × 3 repeats. "
+             "Bars: point estimates; lines: 95% bootstrap intervals over models.\n"
+             "A and B are different quantities and are not combined. High distinctiveness can mean a separate skill, noisy scoring, "
+             "or few models (n = model families scored).", fontsize=7.5, color=INK2)
+    save(fig, "fig2_unique_information")
+
+
+METH = [("corr_proxy", "Best single proxy", S2), ("ridge", "Ridge regression", S3), ("lowrank_k1", "Low-rank (1 factor)", S1)]
+
+
+def fig3():
+    S = pd.read_csv(T / "stage_d_accuracy.csv")
+    fig, axes = plt.subplots(1, 4, figsize=(17, 4.8), gridspec_kw=dict(wspace=0.32, width_ratios=[1, 1, 1, 0.75]))
+    scen = [("random", "A. Random gaps"), ("developer", "B. Unseen developer"), ("temporal", "C. Newest models (Jul-Dec 2026)")]
+    ymax = 28
+    for ax, (sc, title) in zip(axes[:3], scen):
+        q = S[(S.scenario == sc) & (S.select == "random")]
+        base = q[q.method == "mean"].sort_values("m")
+        ax.plot(base.m, base.mae_pts, color="#9c9c9c", lw=1.5, ls="--")
+        ax.text(base.m.iloc[-1] + 0.2, base.mae_pts.iloc[-1], "Benchmark\naverage", color=INK2, fontsize=7.5, va="center")
+        for meth, lab, col in METH:
+            g = q[q.method == meth].sort_values("m")
+            ax.fill_between(g.m, g.mae_lo, g.mae_hi, color=col, alpha=0.15, lw=0)
+            ax.plot(g.m, g.mae_pts, color=col, lw=2, marker="o", ms=4.5, markeredgecolor=SURFACE, markeredgewidth=1)
+        ax.set_title(title, loc="left", fontsize=10, fontweight="bold")
+        ax.set_xticks([1, 2, 3, 5, 8]); ax.set_xlim(0.6, 10.2); ax.set_ylim(0, ymax)
+        ax.set_xlabel("Benchmarks observed for the model")
+        ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=0)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    axes[0].set_ylabel("Average error on hidden scores\n(percentage points)")
+    handles = [plt.Line2D([], [], color=c, lw=2, marker="o", ms=4.5, label=l) for _, l, c in METH]
+    handles.append(plt.Line2D([], [], color="#9c9c9c", lw=1.5, ls="--", label="Benchmark average (no proxy)"))
+    axes[0].legend(handles=handles, loc="lower left", fontsize=7.5, frameon=False)
+    # D. calibration
+    ax = axes[3]
+    cv = [("random", "random", 3, "Random gaps"), ("developer", "random", 3, "Unseen developer"),
+          ("old_to_new", "old benchmarks", -1, "Old tests → new tests"), ("temporal", "random", 3, "Newest models")]
+    vals = [S[(S.scenario == a) & (S.select == b) & (S.m == m) & (S.method == "lowrank_k1")].coverage80.iloc[0] for a, b, m, _ in cv]
+    y = np.arange(len(cv))[::-1]
+    ax.barh(y, np.array(vals) * 100, height=0.55, color=S1)
+    for yi, v in zip(y, vals):
+        ax.text(v * 100 + 1.5, yi, f"{v*100:.0f}%", va="center", fontsize=8.5)
+    ax.axvline(80, color=INK, lw=1, ls=":")
+    ax.set_ylim(-0.9, len(cv) - 0.5)
+    ax.text(79, -0.7, "target 80%", fontsize=7.5, ha="right", color=INK)
+    ax.set_yticks(y); ax.set_yticklabels([c[3] for c in cv], fontsize=8.5)
+    ax.set_xlim(0, 100); ax.set_xlabel("Hidden scores inside the 80% range")
+    ax.set_title("D. Are the error bars honest?", loc="left", fontsize=10, fontweight="bold")
+    ax.tick_params(length=0)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    axes[3].set_position([axes[3].get_position().x0 + 0.045, axes[3].get_position().y0,
+                          axes[3].get_position().width - 0.045, axes[3].get_position().height])
+    fig.suptitle("How much evaluation coverage can we recover from a smaller benchmark set?", x=0.1, y=1.04, ha="left",
+                 fontsize=13, fontweight="bold")
+    fig.text(0.1, -0.1,
+             "Test models: 110 model families with 10+ of the 30 benchmarks. For each, m scores are kept and the rest hidden, then predicted from "
+             "other models (never from the hidden scores). Bands: 95% bootstrap intervals over models.\n"
+             "B: OpenAI, Anthropic and Google DeepMind each held out in turn. C: fitted only on models released before Jul 2026. "
+             "D: low-rank model, m = 3 (old → new: all pre-mid-2025 benchmarks observed, 2025-Q4+ benchmarks hidden).",
+             fontsize=7.5, color=INK2)
+    save(fig, "fig3_proxy_coverage")
+
+
+def fig4():
+    r = pd.read_csv(T / "stage_d_ranking.csv")
+    q = r[(r.scenario == "random") & (r.method == "lowrank_k1") & (r.m == 3)].set_index("gap_bin")
+    qt = r[(r.scenario == "temporal") & (r.method == "lowrank_k1") & (r.m == 3)].set_index("gap_bin")
+    bins = [("> 15 points", "Clear difference\n(more than 15 points apart)"),
+            ("5-15 points", "Moderate difference\n(5 to 15 points apart)"),
+            ("< 5 points", "Close race\n(less than 5 points apart)")]
+    fig, ax = plt.subplots(figsize=(8.5, 4.6))
+    y = np.arange(len(bins))[::-1] * 1.1
+    for yi, (b, lab) in zip(y, bins):
+        v, vt = q.loc[b, "accuracy"] * 100, qt.loc[b, "accuracy"] * 100
+        ax.barh(yi + 0.2, v, height=0.36, color=S1)
+        ax.barh(yi - 0.2, vt, height=0.36, color="#84b9f3")
+        ax.text(v + 1, yi + 0.2, f"{v:.0f}%", va="center", fontsize=10, fontweight="bold")
+        ax.text(vt + 1, yi - 0.2, f"{vt:.0f}%", va="center", fontsize=9, color=INK2)
+    ax.axvline(50, color=INK, lw=1, ls=":")
+    ax.text(50.5, y[0] + 0.62, "coin flip", fontsize=8, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels([b[1] for b in bins], fontsize=9.5)
+    ax.set_xlim(0, 108); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("How often the estimate picks the right winner")
+    ax.tick_params(length=0)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=S1, label="Typical models"),
+               plt.Rectangle((0, 0), 1, 1, color="#84b9f3", label="Brand-new models (estimate built only from older ones)")]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.02, -0.16), ncol=2, fontsize=8, frameon=False)
+    fig.suptitle("If two AI models took different tests, can we still tell which is better?", x=0.02, y=1.06, ha="left",
+                 fontsize=13, fontweight="bold")
+    fig.text(0.02, 0.97, "Each model was scored on just 3 benchmarks, chosen at random, so the two models usually share none. "
+             "We estimated both on a test\nneither had taken, then checked against their real scores.",
+             fontsize=9, color=INK2)
+    fig.text(0.02, -0.12, "Based on 30 AI benchmarks and 110 model families, Epoch AI Benchmarking Hub (Dec 2026). "
+             "An estimate is not a measurement: for safety-critical tests, run the test.", fontsize=7.5, color=INK2)
+    save(fig, "fig4_plain_language")
+
+
+if __name__ == "__main__":
+    which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    for name, fn in [("fig1", fig1), ("fig2", fig2), ("fig3", fig3), ("fig4", fig4)]:
+        if which in (name, "all"):
+            fn()

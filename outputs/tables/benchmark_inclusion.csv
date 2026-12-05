@@ -1,0 +1,70 @@
+benchmark,label,category,models_since_2025,models_all_time,score_range,random_baseline,decision
+GPQA diamond,GPQA Diamond,Science,171,237,0.09-0.97,0.25,Included
+OTIS Mock AIME 2024-2025,OTIS AIME,Math,171,221,0.00-1.00,0.001,Included
+CritPt,CritPt,Science,154,163,0.00-0.36,0.0,Included
+DTBench,DTBench,Reasoning,137,184,0.42-0.99,0.4,Included
+SciCode,SciCode,Coding,135,139,0.11-0.68,0.0,Included
+LMCA,LMCA,Science,129,146,0.03-0.71,0.0,Included
+WeirdML,WeirdML,Coding,105,130,0.02-0.94,0.0,Included
+ARC-AGI,ARC-AGI,Abstract reasoning,100,104,0.00-0.98,0.0,Included
+Chess Puzzles,Chess Puzzles,Reasoning,100,104,0.00-0.83,0.0496,Included
+SimpleQA Verified,SimpleQA Verified,Knowledge,100,104,0.06-0.94,0.0,Included
+ARC-AGI-2,ARC-AGI-2,Abstract reasoning,98,102,0.00-0.96,0.0,Included
+FrontierMath-Tiers-1-3-v2-Private,FrontierMath T1-3 v2,Math,96,101,0.00-0.95,0.0,Included
+SimpleBench,SimpleBench,Reasoning,91,108,0.11-0.95,0.1666666666666666,Included
+Mystery Game Puzzles,Mystery Game Puzzles,Reasoning,90,93,0.02-0.95,0.0922,Included
+ProofBench,ProofBench,Math,84,84,0.00-1.00,0.0,Included
+FrontierMath-Tier-4-v2-Private,FrontierMath T4 v2,Math,83,83,0.00-1.00,0.0,Included
+APEX-Agents,APEX-Agents,Agentic,67,67,0.04-0.84,0.0,Included
+Fiction.LiveBench,Fiction.LiveBench,Long context,55,57,0.25-0.97,0.0,Included
+Furniture Assembly,Furniture Assembly,Spatial,48,48,0.15-0.91,0.3,Included
+FrontierCode,FrontierCode,Coding,46,46,0.08-0.55,0.0,Included
+MirrorCode,MirrorCode,Coding,45,45,0.04-0.98,0.0,Included
+Terminal Bench,Terminal-Bench,Agentic,45,45,0.03-0.85,0.0,Included
+Aider polyglot,Aider Polyglot,Coding,41,54,0.04-0.88,0.0,Included
+HLE,HLE,Knowledge,40,46,0.03-0.55,0.048,Included
+EBR-bench,EBR-bench,Reasoning,38,38,0.02-0.98,0.0,Included
+GeoBench,GeoBench,Vision,36,45,0.34-0.89,0.0,Included
+MATH level 5,MATH L5,Math,36,94,0.03-0.98,0.0,Included
+EnigmaEval,EnigmaEval,Reasoning,35,41,0.00-0.39,0.0,Included
+Lech Mazur Writing,Creative Writing,Writing,33,44,0.60-0.86,0.0,Included
+SWE-Bench verified,SWE-bench Verified,Coding,31,32,0.31-0.83,0.0,Included
+FrontierMath-2025-02-28-Private,FrontierMath T1-3 (v1),Math,59,70,0.00-0.52,0.0,Excluded: superseded by FrontierMath-Tiers-1-3-v2-Private
+FrontierMath-Tier-4-2025-07-01-Private,FrontierMath T4 (v1),Math,53,55,0.00-0.48,0.0,Excluded: superseded by FrontierMath-Tier-4-v2-Private
+ExploitBench,ExploitBench,Cyber,9,9,0.13-0.74,0.0,Excluded: 9 model groups since 2025 (< 30)
+OSWorld 2.0,OSWorld 2.0,Agentic,9,9,0.03-0.31,0.0,Excluded: 9 model groups since 2025 (< 30)
+CadEval,CadEval,Coding,8,14,0.12-0.74,0.0,Excluded: 8 model groups since 2025 (< 30)
+OSWorld,OSWorld,Agentic,8,9,0.05-0.72,0.0,Excluded: 8 model groups since 2025 (< 30)
+The Agent Company,TheAgentCompany,Agentic,6,14,0.01-0.43,0.0,Excluded: 6 model groups since 2025 (< 30)
+VideoMME,Video-MME,Vision,5,50,0.38-0.80,0.25,Excluded: 5 model groups since 2025 (< 30)
+GSO-Bench,GSO-Bench,Coding,28,30,0.00-0.88,0.0,Excluded: 28 model groups since 2025 (< 30)
+FrontierSWE,FrontierSWE,Coding,27,27,0.04-0.70,0.0,Excluded: 27 model groups since 2025 (< 30)
+WeirdML v3,WeirdML v3,Coding,27,27,0.04-0.65,0.0,Excluded: 27 model groups since 2025 (< 30)
+DeepSWE,DeepSWE,Coding,26,26,0.12-0.74,0.0,Excluded: 26 model groups since 2025 (< 30)
+Surface Evolver Bench,Surface Evolver,Science,26,26,0.16-0.95,0.0,Excluded: 26 model groups since 2025 (< 30)
+DeepResearch Bench,DeepResearch Bench,Agentic,24,24,0.35-0.55,0.0,Excluded: 24 model groups since 2025 (< 30)
+METR Time Horizons,METR Time Horizons,Agentic,24,39,0.10-0.85,0.0,Excluded: 24 model groups since 2025 (< 30)
+PostTrainBench,PostTrainBench,Agentic,24,24,0.18-0.45,0.0,Excluded: 24 model groups since 2025 (< 30)
+VPCT,VPCT,Vision,23,28,0.30-0.91,0.3333333333333333,Excluded: 23 model groups since 2025 (< 30)
+CL-bench,CL-bench,Long context,20,20,0.11-0.28,0.0,Excluded: 20 model groups since 2025 (< 30)
+Remote Labor Index,Remote Labor Index,Agentic,19,19,0.01-0.41,0.0,Excluded: 19 model groups since 2025 (< 30)
+Balrog,BALROG,Agentic,18,37,0.04-0.68,0.0,Excluded: 18 model groups since 2025 (< 30)
+LiveBench,LiveBench,Mixed,18,46,0.22-0.82,0.0,Excluded: 18 model groups since 2025 (< 30)
+SpireClimb,SpireClimb,Agentic,18,18,0.00-0.51,0.0,Excluded: 18 model groups since 2025 (< 30)
+CL-bench Life,CL-bench Life,Long context,14,14,0.06-0.22,0.0,Excluded: 14 model groups since 2025 (< 30)
+CursorBench,CursorBench,Coding,12,12,0.41-0.65,0.0,Excluded: 12 model groups since 2025 (< 30)
+Cybench,Cybench,Cyber,12,21,0.05-0.93,0.0,Excluded: 12 model groups since 2025 (< 30)
+GDPval,GDPval,Agentic,10,11,0.10-0.50,0.0,Excluded: 10 model groups since 2025 (< 30)
+ANLI,ANLI,Language,0,11,0.35-0.58,0.3333333333333333,Excluded: 0 model groups since 2025 (< 30)
+ARC AI2,ARC (AI2),Knowledge,0,76,0.23-0.95,0.25,Excluded: 0 model groups since 2025 (< 30)
+BBH,BIG-Bench Hard,Reasoning,0,46,0.28-0.89,0.25,Excluded: 0 model groups since 2025 (< 30)
+GSM8K,GSM8K,Math,0,83,0.00-0.94,0.0,Excluded: 0 model groups since 2025 (< 30)
+HellaSwag,HellaSwag,Commonsense,0,75,0.40-0.95,0.25,Excluded: 0 model groups since 2025 (< 30)
+LAMBADA,LAMBADA,Language,0,26,0.54-0.87,0.0,Excluded: 0 model groups since 2025 (< 30)
+MMLU,MMLU,Knowledge,0,128,0.25-0.88,0.25,Excluded: 0 model groups since 2025 (< 30)
+OpenBookQA,OpenBookQA,Knowledge,0,42,0.22-0.88,0.25,Excluded: 0 model groups since 2025 (< 30)
+PIQA,PIQA,Commonsense,0,59,0.66-0.89,0.5,Excluded: 0 model groups since 2025 (< 30)
+ScienceQA,ScienceQA,Knowledge,0,23,0.36-0.91,0.25,Excluded: 0 model groups since 2025 (< 30)
+SuperGLUE,SuperGLUE,Language,0,3,0.72-0.89,0.0,Excluded: 0 model groups since 2025 (< 30)
+TriviaQA,TriviaQA,Knowledge,0,38,0.45-0.88,0.0,Excluded: 0 model groups since 2025 (< 30)
+Winogrande,Winogrande,Commonsense,0,77,0.52-0.89,0.5,Excluded: 0 model groups since 2025 (< 30)

@@ -1,0 +1,42 @@
+{
+  "frontier": {
+    "benchmarks": 30,
+    "models": 207,
+    "observed_pct": 37.7,
+    "median_pair_n": 29,
+    "pairs_lt10": 64,
+    "n_pairs": 435
+  },
+  "frontier_min20": {
+    "benchmarks": 40,
+    "models": 211,
+    "observed_pct": 30.7,
+    "median_pair_n": 20,
+    "pairs_lt10": 188,
+    "n_pairs": 780
+  },
+  "frontier_min50": {
+    "benchmarks": 18,
+    "models": 196,
+    "observed_pct": 52.8,
+    "median_pair_n": 66,
+    "pairs_lt10": 4,
+    "n_pairs": 153
+  },
+  "frontier_from2024H2": {
+    "benchmarks": 35,
+    "models": 246,
+    "observed_pct": 31.2,
+    "median_pair_n": 23,
+    "pairs_lt10": 153,
+    "n_pairs": 595
+  },
+  "classic": {
+    "benchmarks": 11,
+    "models": 91,
+    "observed_pct": 52.7,
+    "median_pair_n": 27,
+    "pairs_lt10": 9,
+    "n_pairs": 55
+  }
+}

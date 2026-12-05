@@ -1,0 +1,41 @@
+start,k,complete_models,added
+GPQA diamond,1,237,GPQA diamond
+GPQA diamond,2,214,OTIS Mock AIME 2024-2025
+GPQA diamond,3,145,DTBench
+GPQA diamond,4,119,LMCA
+GPQA diamond,5,87,CritPt
+GPQA diamond,6,82,SciCode
+GPQA diamond,7,58,Mystery Game Puzzles
+GPQA diamond,8,52,Chess Puzzles
+GPQA diamond,9,50,SimpleQA Verified
+GPQA diamond,10,47,FrontierMath-Tiers-1-3-v2-Private
+GPQA diamond,11,45,FrontierMath-Tier-4-v2-Private
+GPQA diamond,12,43,ProofBench
+GPQA diamond,13,35,ARC-AGI-2
+GPQA diamond,14,35,ARC-AGI
+GPQA diamond,15,29,APEX-Agents
+GPQA diamond,16,26,MirrorCode
+GPQA diamond,17,24,Furniture Assembly
+GPQA diamond,18,22,FrontierCode
+GPQA diamond,19,18,SimpleBench
+GPQA diamond,20,13,WeirdML v3
+MMLU,1,128,MMLU
+MMLU,2,65,Winogrande
+MMLU,3,56,ARC AI2
+MMLU,4,43,HellaSwag
+MMLU,5,29,PIQA
+MMLU,6,23,OpenBookQA
+MMLU,7,15,TriviaQA
+MMLU,8,14,GSM8K
+MMLU,9,12,BBH
+MMLU,10,10,LAMBADA
+MMLU,11,4,ScienceQA
+MMLU,12,1,DTBench
+MMLU,13,0,WeirdML v3
+MMLU,14,0,WeirdML
+MMLU,15,0,VideoMME
+MMLU,16,0,VPCT
+MMLU,17,0,The Agent Company
+MMLU,18,0,Terminal Bench
+MMLU,19,0,Surface Evolver Bench
+MMLU,20,0,SuperGLUE

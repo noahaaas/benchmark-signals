@@ -1,0 +1,10 @@
+{
+  "k1": {
+    "median_heldout_r2_own": 0.747,
+    "n_delta_ci_above_0": 11
+  },
+  "k3": {
+    "median_heldout_r2_own": 0.807,
+    "n_delta_ci_above_0": 11
+  }
+}

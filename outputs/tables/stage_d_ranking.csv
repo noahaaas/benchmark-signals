@@ -1,0 +1,301 @@
+scenario,method,m,gap_bin,accuracy,n_pairs
+developer,corr_proxy,1,< 5 points,0.647182559918409,7844
+developer,corr_proxy,1,5-15 points,0.7901149651174216,10177
+developer,corr_proxy,1,> 15 points,0.9246271856686836,20989
+developer,corr_proxy,2,< 5 points,0.6378716070659198,6963
+developer,corr_proxy,2,5-15 points,0.7992043319703834,9049
+developer,corr_proxy,2,> 15 points,0.939031567683253,18690
+developer,corr_proxy,3,< 5 points,0.6388530927835051,6208
+developer,corr_proxy,3,5-15 points,0.80696124413725,8102
+developer,corr_proxy,3,> 15 points,0.9482989879283015,16402
+developer,corr_proxy,5,< 5 points,0.6514346439957492,4705
+developer,corr_proxy,5,5-15 points,0.8330321944809461,6088
+developer,corr_proxy,5,> 15 points,0.9609203798392988,12321
+developer,corr_proxy,8,< 5 points,0.6461303462321792,2946
+developer,corr_proxy,8,5-15 points,0.841715193223928,3778
+developer,corr_proxy,8,> 15 points,0.9639360088263688,7251
+developer,lowrank_k1,1,< 5 points,0.6415731769505354,7844
+developer,lowrank_k1,1,5-15 points,0.7916871376633585,10177
+developer,lowrank_k1,1,> 15 points,0.9231740435466197,20989
+developer,lowrank_k1,2,< 5 points,0.67241131696108,6963
+developer,lowrank_k1,2,5-15 points,0.8197590894021439,9049
+developer,lowrank_k1,2,> 15 points,0.9547351524879615,18690
+developer,lowrank_k1,3,< 5 points,0.6986146907216495,6208
+developer,lowrank_k1,3,5-15 points,0.8483090594914836,8102
+developer,lowrank_k1,3,> 15 points,0.9693939763443482,16402
+developer,lowrank_k1,5,< 5 points,0.7213602550478214,4705
+developer,lowrank_k1,5,5-15 points,0.8774638633377135,6088
+developer,lowrank_k1,5,> 15 points,0.9775992208424641,12321
+developer,lowrank_k1,8,< 5 points,0.730142566191446,2946
+developer,lowrank_k1,8,5-15 points,0.8970354685018528,3778
+developer,lowrank_k1,8,> 15 points,0.9853813267135567,7251
+developer,lowrank_k3,1,< 5 points,0.5783401325854156,7844
+developer,lowrank_k3,1,5-15 points,0.6828141888572271,10177
+developer,lowrank_k3,1,> 15 points,0.8305540997665444,20989
+developer,lowrank_k3,2,< 5 points,0.584949016228637,6963
+developer,lowrank_k3,2,5-15 points,0.7551110619958007,9049
+developer,lowrank_k3,2,> 15 points,0.9097378277153558,18690
+developer,lowrank_k3,3,< 5 points,0.6009987113402062,6208
+developer,lowrank_k3,3,5-15 points,0.7890644285361639,8102
+developer,lowrank_k3,3,> 15 points,0.9426289476893062,16402
+developer,lowrank_k3,5,< 5 points,0.5980871413390011,4705
+developer,lowrank_k3,5,5-15 points,0.8219448094612353,6088
+developer,lowrank_k3,5,> 15 points,0.9588507426345264,12321
+developer,lowrank_k3,8,< 5 points,0.6143923964697895,2946
+developer,lowrank_k3,8,5-15 points,0.8509793541556379,3778
+developer,lowrank_k3,8,> 15 points,0.9764170459247,7251
+developer,mean,1,< 5 points,0.5,7844
+developer,mean,1,5-15 points,0.5,10177
+developer,mean,1,> 15 points,0.5,20989
+developer,mean,2,< 5 points,0.5,6963
+developer,mean,2,5-15 points,0.5,9049
+developer,mean,2,> 15 points,0.5,18690
+developer,mean,3,< 5 points,0.5,6208
+developer,mean,3,5-15 points,0.5,8102
+developer,mean,3,> 15 points,0.5,16402
+developer,mean,5,< 5 points,0.5,4705
+developer,mean,5,5-15 points,0.5,6088
+developer,mean,5,> 15 points,0.5,12321
+developer,mean,8,< 5 points,0.5,2946
+developer,mean,8,5-15 points,0.5,3778
+developer,mean,8,> 15 points,0.5,7251
+developer,ridge,1,< 5 points,0.6453977562468128,7844
+developer,ridge,1,5-15 points,0.7886410533556057,10177
+developer,ridge,1,> 15 points,0.9226737815045977,20989
+developer,ridge,2,< 5 points,0.6380870314519603,6963
+developer,ridge,2,5-15 points,0.7668250635429329,9049
+developer,ridge,2,> 15 points,0.902247191011236,18690
+developer,ridge,3,< 5 points,0.6274162371134021,6208
+developer,ridge,3,5-15 points,0.7414835843001728,8102
+developer,ridge,3,> 15 points,0.8702597244238508,16402
+developer,ridge,5,< 5 points,0.6056323060573857,4705
+developer,ridge,5,5-15 points,0.6974375821287779,6088
+developer,ridge,5,> 15 points,0.813448583718854,12321
+developer,ridge,8,< 5 points,0.5424304141208418,2946
+developer,ridge,8,5-15 points,0.5795394388565378,3778
+developer,ridge,8,> 15 points,0.6629430423389877,7251
+random,corr_proxy,1,< 5 points,0.6258061704723723,11474
+random,corr_proxy,1,5-15 points,0.7947736787022501,15288
+random,corr_proxy,1,> 15 points,0.9178044075090895,26954
+random,corr_proxy,2,< 5 points,0.6412492691483141,10262
+random,corr_proxy,2,5-15 points,0.8180455635491607,13344
+random,corr_proxy,2,> 15 points,0.9333361803894773,23416
+random,corr_proxy,3,< 5 points,0.6325610591189226,8762
+random,corr_proxy,3,5-15 points,0.8102619149849721,11645
+random,corr_proxy,3,> 15 points,0.9344282538898493,20245
+random,corr_proxy,5,< 5 points,0.6385215867452605,6277
+random,corr_proxy,5,5-15 points,0.8068345323741007,8340
+random,corr_proxy,5,> 15 points,0.9345495774067203,14553
+random,corr_proxy,8,< 5 points,0.6499718626899268,3554
+random,corr_proxy,8,5-15 points,0.8334826427771557,4465
+random,corr_proxy,8,> 15 points,0.9462222222222222,7875
+random,lowrank_k1,1,< 5 points,0.6211870315495904,11474
+random,lowrank_k1,1,5-15 points,0.7895081109366824,15288
+random,lowrank_k1,1,> 15 points,0.911478815760184,26954
+random,lowrank_k1,2,< 5 points,0.660884817774313,10262
+random,lowrank_k1,2,5-15 points,0.8273381294964028,13344
+random,lowrank_k1,2,> 15 points,0.9404680560300649,23416
+random,lowrank_k1,3,< 5 points,0.6646884272997032,8762
+random,lowrank_k1,3,5-15 points,0.845427221983684,11645
+random,lowrank_k1,3,> 15 points,0.9497653741664609,20245
+random,lowrank_k1,5,< 5 points,0.6826509479050502,6277
+random,lowrank_k1,5,5-15 points,0.8480815347721823,8340
+random,lowrank_k1,5,> 15 points,0.9526558097986669,14553
+random,lowrank_k1,8,< 5 points,0.6797974113674733,3554
+random,lowrank_k1,8,5-15 points,0.8604703247480403,4465
+random,lowrank_k1,8,> 15 points,0.9612698412698413,7875
+random,lowrank_k3,1,< 5 points,0.5568677008889663,11474
+random,lowrank_k3,1,5-15 points,0.6823652537938252,15288
+random,lowrank_k3,1,> 15 points,0.83379090301996,26954
+random,lowrank_k3,2,< 5 points,0.6121613720522315,10262
+random,lowrank_k3,2,5-15 points,0.768060551558753,13344
+random,lowrank_k3,2,> 15 points,0.9062606764605398,23416
+random,lowrank_k3,3,< 5 points,0.6056836338735448,8762
+random,lowrank_k3,3,5-15 points,0.7933018462859597,11645
+random,lowrank_k3,3,> 15 points,0.9311928871326254,20245
+random,lowrank_k3,5,< 5 points,0.627688386171738,6277
+random,lowrank_k3,5,5-15 points,0.8171462829736211,8340
+random,lowrank_k3,5,> 15 points,0.9416615130900845,14553
+random,lowrank_k3,8,< 5 points,0.6167698368036015,3554
+random,lowrank_k3,8,5-15 points,0.8374020156774916,4465
+random,lowrank_k3,8,> 15 points,0.9608888888888889,7875
+random,mean,1,< 5 points,0.5,11474
+random,mean,1,5-15 points,0.5,15288
+random,mean,1,> 15 points,0.5,26954
+random,mean,2,< 5 points,0.5,10262
+random,mean,2,5-15 points,0.5,13344
+random,mean,2,> 15 points,0.5,23416
+random,mean,3,< 5 points,0.5,8762
+random,mean,3,5-15 points,0.5,11645
+random,mean,3,> 15 points,0.5,20245
+random,mean,5,< 5 points,0.5,6277
+random,mean,5,5-15 points,0.5,8340
+random,mean,5,> 15 points,0.5,14553
+random,mean,8,< 5 points,0.5,3554
+random,mean,8,5-15 points,0.5,4465
+random,mean,8,> 15 points,0.5,7875
+random,ridge,1,< 5 points,0.6245860205682412,11474
+random,ridge,1,5-15 points,0.7913723181580324,15288
+random,ridge,1,> 15 points,0.916023595755732,26954
+random,ridge,2,< 5 points,0.6466575716234653,10262
+random,ridge,2,5-15 points,0.8080785371702638,13344
+random,ridge,2,> 15 points,0.9187734882131876,23416
+random,ridge,3,< 5 points,0.6186372974206802,8762
+random,ridge,3,5-15 points,0.7764705882352941,11645
+random,ridge,3,> 15 points,0.8885650777969869,20245
+random,ridge,5,< 5 points,0.6191652063087462,6277
+random,ridge,5,5-15 points,0.7272781774580336,8340
+random,ridge,5,> 15 points,0.8347076204219062,14553
+random,ridge,8,< 5 points,0.5548677546426561,3554
+random,ridge,8,5-15 points,0.6305711086226203,4465
+random,ridge,8,> 15 points,0.7290793650793651,7875
+temporal,corr_proxy,1,< 5 points,0.593470317216544,18883
+temporal,corr_proxy,1,5-15 points,0.6696415141639509,19945
+temporal,corr_proxy,1,> 15 points,0.710437460576602,26951
+temporal,corr_proxy,2,< 5 points,0.6235968617984309,16570
+temporal,corr_proxy,2,5-15 points,0.725260267703924,17482
+temporal,corr_proxy,2,> 15 points,0.8151838219740237,23637
+temporal,corr_proxy,3,< 5 points,0.6201134712516433,14453
+temporal,corr_proxy,3,5-15 points,0.7255905775279395,14943
+temporal,corr_proxy,3,> 15 points,0.8117241716352263,20462
+temporal,corr_proxy,5,< 5 points,0.6162135442412259,10115
+temporal,corr_proxy,5,5-15 points,0.7429530201342281,11175
+temporal,corr_proxy,5,> 15 points,0.8235195829434567,14962
+temporal,corr_proxy,8,< 5 points,0.6266711229946524,5984
+temporal,corr_proxy,8,5-15 points,0.7557686057848554,6154
+temporal,corr_proxy,8,> 15 points,0.8446473551637279,7940
+temporal,lowrank_k1,1,< 5 points,0.6034528411798973,18883
+temporal,lowrank_k1,1,5-15 points,0.7163700175482577,19945
+temporal,lowrank_k1,1,> 15 points,0.7763348298764424,26951
+temporal,lowrank_k1,2,< 5 points,0.6455642727821364,16570
+temporal,lowrank_k1,2,5-15 points,0.7730808831941426,17482
+temporal,lowrank_k1,2,> 15 points,0.8727841942716927,23637
+temporal,lowrank_k1,3,< 5 points,0.6671279319172491,14453
+temporal,lowrank_k1,3,5-15 points,0.795757210734123,14943
+temporal,lowrank_k1,3,> 15 points,0.906363014368097,20462
+temporal,lowrank_k1,5,< 5 points,0.6844290657439447,10115
+temporal,lowrank_k1,5,5-15 points,0.8161968680089485,11175
+temporal,lowrank_k1,5,> 15 points,0.9225370939713942,14962
+temporal,lowrank_k1,8,< 5 points,0.7058823529411765,5984
+temporal,lowrank_k1,8,5-15 points,0.8423789405264869,6154
+temporal,lowrank_k1,8,> 15 points,0.9322418136020151,7940
+temporal,lowrank_k3,1,< 5 points,0.5110946353863264,18883
+temporal,lowrank_k3,1,5-15 points,0.574128854349461,19945
+temporal,lowrank_k3,1,> 15 points,0.6550035249155876,26951
+temporal,lowrank_k3,2,< 5 points,0.556065178032589,16570
+temporal,lowrank_k3,2,5-15 points,0.6639972543187278,17482
+temporal,lowrank_k3,2,> 15 points,0.7690908321699031,23637
+temporal,lowrank_k3,3,< 5 points,0.5552480453885007,14453
+temporal,lowrank_k3,3,5-15 points,0.7100314528541792,14943
+temporal,lowrank_k3,3,> 15 points,0.8700518033427818,20462
+temporal,lowrank_k3,5,< 5 points,0.5654967869500741,10115
+temporal,lowrank_k3,5,5-15 points,0.7470246085011185,11175
+temporal,lowrank_k3,5,> 15 points,0.9018847747627322,14962
+temporal,lowrank_k3,8,< 5 points,0.5797125668449198,5984
+temporal,lowrank_k3,8,5-15 points,0.7752681182970426,6154
+temporal,lowrank_k3,8,> 15 points,0.9328715365239295,7940
+temporal,mean,1,< 5 points,0.5,18883
+temporal,mean,1,5-15 points,0.5,19945
+temporal,mean,1,> 15 points,0.5,26951
+temporal,mean,2,< 5 points,0.5,16570
+temporal,mean,2,5-15 points,0.5,17482
+temporal,mean,2,> 15 points,0.5,23637
+temporal,mean,3,< 5 points,0.5,14453
+temporal,mean,3,5-15 points,0.5,14943
+temporal,mean,3,> 15 points,0.5,20462
+temporal,mean,5,< 5 points,0.5,10115
+temporal,mean,5,5-15 points,0.5,11175
+temporal,mean,5,> 15 points,0.5,14962
+temporal,mean,8,< 5 points,0.5,5984
+temporal,mean,8,5-15 points,0.5,6154
+temporal,mean,8,> 15 points,0.5,7940
+temporal,ridge,1,< 5 points,0.5925170788539956,18883
+temporal,ridge,1,5-15 points,0.6660315868638756,19945
+temporal,ridge,1,> 15 points,0.7047975956365256,26951
+temporal,ridge,2,< 5 points,0.5968014484007242,16570
+temporal,ridge,2,5-15 points,0.6500972428783892,17482
+temporal,ridge,2,> 15 points,0.7250920167533951,23637
+temporal,ridge,3,< 5 points,0.536739777208884,14453
+temporal,ridge,3,5-15 points,0.5541725222512213,14943
+temporal,ridge,3,> 15 points,0.6155067930798553,20462
+temporal,ridge,5,< 5 points,0.5001482946119624,10115
+temporal,ridge,5,5-15 points,0.5000447427293064,11175
+temporal,ridge,5,> 15 points,0.5459831573319075,14962
+temporal,ridge,8,< 5 points,0.49824532085561496,5984
+temporal,ridge,8,5-15 points,0.4865940851478713,6154
+temporal,ridge,8,> 15 points,0.5064861460957178,7940
+developer,corr_proxy,1,all pairs,0.8337477569853884,39010
+developer,corr_proxy,2,all pairs,0.8421416633047086,34702
+developer,corr_proxy,3,all pairs,0.8484631414430841,30712
+developer,corr_proxy,5,all pairs,0.8642381240806437,23114
+developer,corr_proxy,8,all pairs,0.8638998211091234,13975
+developer,lowrank_k1,1,all pairs,0.832248141502179,39010
+developer,lowrank_k1,2,all pairs,0.8628897469886462,34702
+developer,lowrank_k1,3,all pairs,0.8827168533472258,30712
+developer,lowrank_k1,5,all pairs,0.8990655014277061,23114
+developer,lowrank_k1,8,all pairs,0.9076923076923077,13975
+developer,lowrank_k3,1,all pairs,0.7412971033068444,39010
+developer,lowrank_k3,2,all pairs,0.8042475937986283,34702
+developer,lowrank_k3,3,all pairs,0.833061995311279,30712
+developer,lowrank_k3,5,all pairs,0.8493553690404084,23114
+developer,lowrank_k3,8,all pairs,0.8661896243291592,13975
+developer,mean,1,all pairs,0.5,39010
+developer,mean,2,all pairs,0.5,34702
+developer,mean,3,all pairs,0.5,30712
+developer,mean,5,all pairs,0.5,23114
+developer,mean,8,all pairs,0.5,13975
+developer,ridge,1,all pairs,0.8319533452960779,39010
+developer,ridge,2,all pairs,0.8139300328511325,34702
+developer,ridge,3,all pairs,0.787200442823652,30712
+developer,ridge,5,all pairs,0.7405901185428745,23114
+developer,ridge,8,all pairs,0.6149910554561717,13975
+random,corr_proxy,1,all pairs,0.8204166356392881,53716
+random,corr_proxy,2,all pairs,0.8368742290842585,47022
+random,corr_proxy,3,all pairs,0.8337966151726852,40652
+random,corr_proxy,5,all pairs,0.8343332190606788,29170
+random,corr_proxy,8,all pairs,0.8483075374355102,15894
+random,lowrank_k1,1,all pairs,0.8147572417901556,53716
+random,lowrank_k1,2,all pairs,0.8473480498490068,47022
+random,lowrank_k1,3,all pairs,0.8584325494440618,40652
+random,lowrank_k1,5,all pairs,0.8646554679465204,29170
+random,lowrank_k1,8,all pairs,0.8700138417012709,15894
+random,lowrank_k3,1,all pairs,0.7315418124953459,53716
+random,lowrank_k3,2,all pairs,0.8028582365701161,47022
+random,lowrank_k3,3,all pairs,0.821533995867362,40652
+random,lowrank_k3,5,all pairs,0.8384984573191635,29170
+random,lowrank_k3,8,all pairs,0.8492512897948912,15894
+random,mean,1,all pairs,0.5,53716
+random,mean,2,all pairs,0.5,47022
+random,mean,3,all pairs,0.5,40652
+random,mean,5,all pairs,0.5,29170
+random,mean,8,all pairs,0.5,15894
+random,ridge,1,all pairs,0.8182943629458634,53716
+random,ridge,2,all pairs,0.8279741397643656,47022
+random,ridge,3,all pairs,0.7982756075961822,40652
+random,ridge,5,all pairs,0.7576105587932808,29170
+random,ridge,8,all pairs,0.662451239461432,15894
+temporal,corr_proxy,1,all pairs,0.6644901868377445,65779
+temporal,corr_proxy,2,all pairs,0.7329040198304703,57689
+temporal,corr_proxy,3,all pairs,0.7303642344257691,49858
+temporal,corr_proxy,5,all pairs,0.740841884585678,36252
+temporal,corr_proxy,8,all pairs,0.752440482119733,20078
+temporal,lowrank_k1,1,all pairs,0.7085239970203256,65779
+temporal,lowrank_k1,2,all pairs,0.7773058988715353,57689
+temporal,lowrank_k1,3,all pairs,0.8038629708371776,49858
+temporal,lowrank_k1,5,all pairs,0.8233200926845415,36252
+temporal,lowrank_k1,8,all pairs,0.8372347843410698,20078
+temporal,lowrank_k3,1,all pairs,0.5891697958314964,65779
+temporal,lowrank_k3,2,all pairs,0.6760560938827159,57689
+temporal,lowrank_k3,3,all pairs,0.7308355730273978,49858
+temporal,lowrank_k3,5,all pairs,0.7602890874986208,36252
+temporal,lowrank_k3,8,all pairs,0.7793106883155693,20078
+temporal,mean,1,all pairs,0.5,65779
+temporal,mean,2,all pairs,0.5,57689
+temporal,mean,3,all pairs,0.5,49858
+temporal,mean,5,all pairs,0.5,36252
+temporal,mean,8,all pairs,0.5,20078
+temporal,ridge,1,all pairs,0.660811201143222,65779
+temporal,ridge,2,all pairs,0.6655168229645166,57689
+temporal,ridge,3,all pairs,0.5742909864013799,49858
+temporal,ridge,5,all pairs,0.5190334326381992,36252
+temporal,ridge,8,all pairs,0.49793306106185875,20078
