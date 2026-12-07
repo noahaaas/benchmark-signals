@@ -1,0 +1,19 @@
+{
+  "pairs": 213,
+  "min_shared_models": 30,
+  "median_raw": 0.823,
+  "median_within_thirds": 0.498,
+  "example": {
+    "pair": [
+      "ARC-AGI-2",
+      "OTIS Mock AIME 2024-2025"
+    ],
+    "n": 84,
+    "raw": 0.941,
+    "within_each_third": [
+      0.769,
+      0.609,
+      0.67
+    ]
+  }
+}

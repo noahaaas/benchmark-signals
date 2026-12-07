@@ -9,9 +9,10 @@ $PY src/cohort.py            # analysis cohorts + benchmark inclusion table
 for c in frontier frontier_min50 frontier_min20 frontier_from2024H2 classic; do
   $PY src/stage_a.py "$c"    # pairwise correlations, raw / date-adjusted / g-adjusted
 done
+$PY src/category_test.py    # same- vs cross-category agreement, permutation test
 $PY src/stage_a_cluster.py   # residual families + bootstrap stability
 $PY src/stage_b.py           # factor analysis, PCA, low-rank dimension count
 $PY src/stage_c.py           # distinctiveness and incremental predictive value
 $PY src/stage_d.py           # proxy prediction under four missingness scenarios
 $PY src/stage_d_summary.py   # accuracy, calibration, ranking tables
-$PY src/figures.py all       # figures 1-4 (PNG + SVG)
+$PY src/figures.py all       # figures 1, 1b, 2-4 (PNG + SVG)

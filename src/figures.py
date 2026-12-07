@@ -111,6 +111,49 @@ def fig2():
     save(fig, "fig2_unique_information")
 
 
+def fig1b():
+    """Same-category vs cross-category pairs, raw and after each adjustment."""
+    p = pd.read_csv(T / "stage_a_pairs_frontier.csv").dropna(subset=["spearman"])
+    steps = [("spearman", "Raw"), ("partial_date", "Model release date\nremoved"), ("partial_g", "General capability\nremoved")]
+    groups = [(True, "Same category", S2), (False, "Different category", S1)]
+    rng = np.random.default_rng(1)
+    fig, ax = plt.subplots(figsize=(9, 5.4))
+    meds = {}
+    for xi, (col, _) in enumerate(steps):
+        for k, (same, lab, colr) in enumerate(groups):
+            v = p.loc[p.same_category == same, col].dropna().values
+            x = xi + (-0.17 if same else 0.17)
+            ax.scatter(x + rng.uniform(-0.09, 0.09, len(v)), v, s=9 if not same else 14, color=colr,
+                       alpha=0.35 if not same else 0.6, linewidths=0)
+            m = np.median(v); meds[(col, same)] = m
+            ax.plot([x - 0.13, x + 0.13], [m, m], color=INK, lw=2.2, solid_capstyle="round")
+            ax.text(x + (0.15 if not same else -0.15), m, f"{m:.2f}", va="center", ha="left" if not same else "right",
+                    fontsize=9, fontweight="bold", color=INK)
+    for same, lab, colr in groups:
+        ax.plot([-0.17 if same else 0.17, 2 + (-0.17 if same else 0.17)], [meds[("spearman", same)], meds[("partial_g", same)]],
+                color=colr, lw=0.8, ls=":", alpha=0)  # spacing only
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.set_xticks(range(3)); ax.set_xticklabels([s[1] for s in steps], fontsize=9.5)
+    ax.set_ylim(-0.8, 1.05); ax.set_ylabel("Rank correlation between two benchmarks")
+    ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=0)
+    for sp in ("top", "right", "bottom"):
+        ax.spines[sp].set_visible(False)
+    handles = [plt.Line2D([], [], marker="o", ls="", color=c, ms=6, label=f"{l} pairs (n = {int((p.same_category == s).sum())})")
+               for s, l, c in groups]
+    handles.append(plt.Line2D([], [], color=INK, lw=2.2, label="Median"))
+    ax.legend(handles=handles, loc="lower left", fontsize=8, frameon=False)
+    gap_raw = meds[("spearman", True)] - meds[("spearman", False)]
+    gap_g = meds[("partial_g", True)] - meds[("partial_g", False)]
+    fig.suptitle("Category only shows once general capability is removed", x=0.02, y=1.02, ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.02, 0.955, f"Raw, same-category pairs agree only slightly more than other pairs (gap {gap_raw:.2f}). After removing overall model strength,\n"
+             f"almost all agreement is gone, but what remains sits mostly within categories (gap {gap_g:.2f}).", fontsize=9, color=INK2, va="top")
+    fig.text(0.02, -0.06, "Each dot is one benchmark pair (371 pairs with 10+ shared models; 30 benchmarks, 207 model families released 2025-26). "
+             "Categories assigned by hand from\nbenchmark documentation: math, coding, science, knowledge, reasoning, agentic and others. "
+             "Pairs share benchmarks, so they are not independent observations.", fontsize=7.5, color=INK2)
+    fig.subplots_adjust(top=0.84)
+    save(fig, "fig1b_category")
+
+
 METH = [("corr_proxy", "Best single proxy", S2), ("ridge", "Ridge regression", S3), ("lowrank_k1", "Low-rank (1 factor)", S1)]
 
 
@@ -208,6 +251,6 @@ def fig4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("fig1", fig1), ("fig2", fig2), ("fig3", fig3), ("fig4", fig4)]:
+    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig3", fig3), ("fig4", fig4)]:
         if which in (name, "all"):
             fn()

@@ -1,0 +1,26 @@
+{
+  "spearman": {
+    "median_same": 0.858,
+    "median_cross": 0.795,
+    "n_same": 38,
+    "n_cross": 333,
+    "gap": 0.063,
+    "permutation_p": 0.0086
+  },
+  "partial_date": {
+    "median_same": 0.769,
+    "median_cross": 0.674,
+    "n_same": 38,
+    "n_cross": 333,
+    "gap": 0.095,
+    "permutation_p": 0.0024
+  },
+  "partial_g": {
+    "median_same": 0.329,
+    "median_cross": 0.134,
+    "n_same": 38,
+    "n_cross": 333,
+    "gap": 0.195,
+    "permutation_p": 0.0
+  }
+}
