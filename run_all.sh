@@ -13,6 +13,8 @@ $PY src/category_test.py    # same- vs cross-category agreement, permutation tes
 $PY src/stage_a_cluster.py   # residual families + bootstrap stability
 $PY src/stage_b.py           # factor analysis, PCA, low-rank dimension count
 $PY src/stage_c.py           # distinctiveness and incremental predictive value
+$PY src/securebio_load.py    # SecureBio biology scores -> Epoch model families
+$PY src/stage_e.py           # out-of-sample test on SecureBio benchmarks
 $PY src/stage_d.py           # proxy prediction under four missingness scenarios
 $PY src/stage_d_summary.py   # accuracy, calibration, ranking tables
-$PY src/figures.py all       # figures 1, 1b, 2-4 (PNG + SVG)
+$PY src/figures.py all       # figures 1, 1b, 2-5 (PNG + SVG)

@@ -1,0 +1,35 @@
+Claude 2
+Claude Haiku 3.5
+Claude Opus 3
+Claude Sonnet 3.5 (Jun '24)
+Claude Sonnet 3.5 (Oct '24)
+DeepSeek-V3
+GPT-3.5 Turbo
+GPT-4
+GPT-4 Turbo
+GPT-4o (Aug '24)
+GPT-4o (Nov '24)
+GPT-4o mini
+GPT-5.5 Rosalind
+GPT-5.5 pro Codex
+Gemini 1.0 Pro
+Gemini 1.5 Pro
+Gemini 2.0 Pro (Exp.)
+Grok 2
+Grok 2 Vision
+Llama 3 70B
+Llama 3.1 405B
+Llama 3.3 70B
+Magistral Medium
+Mistral Large 2 (Jul '24)
+Mistral Large 2.1 (Nov '24)
+Mixtral 8x7B
+Muse Glimmer 30B
+Nemotron 3 Nano 30B A3B
+Nemotron 3.5 Lightning
+Nemotron 3.5 Super VL
+Qwen3 Next 80B A3b Instruct
+Qwen3 Next 80B A3b Thinking
+Qwen3.8 2.4T A95B
+Sonar Deep Research
+o1

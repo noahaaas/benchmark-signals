@@ -22,6 +22,11 @@ using the Epoch AI Benchmarking Hub (download of 5 December 2026).
   average). Two models scored on different benchmarks are ranked correctly 95% of the time when they differ by
   >15 points, 66% when within 5. For the newest models errors rise to 11 points and 80% intervals cover only 66%.
 
+- **Out-of-sample check on SecureBio's private biology benchmarks** (91 matched model families): general capability
+  from the Epoch benchmarks predicts the Virology Capabilities Test with held-out R² 0.83 (average miss 3.1 points);
+  molecular biology and human-pathogen tests are less predictable (0.64-0.69), and some open-weight models score well
+  above their prediction.
+
 The full write-up is the research note; `outputs/figures/` holds the four figures (PNG and SVG).
 
 ## Reproduce
@@ -44,6 +49,8 @@ pip install -r requirements.txt   # Python 3.13
 | `src/stage_b.py` | Factor analysis, parallel analysis, PCA, low-rank dimension count |
 | `src/stage_c.py` | Distinctiveness and incremental predictive value |
 | `src/stage_d.py`, `stage_d_summary.py` | Proxy prediction under four missingness scenarios; accuracy, calibration, ranking |
+| `src/securebio_load.py`, `stage_e.py` | SecureBio dashboard scores matched to Epoch families; out-of-sample prediction |
+| `data/raw/securebio_2026-12-07/` | SecureBio biology benchmark scores as read from the public dashboard (see its README) |
 | `src/lowrank.py` | Low-rank model fitted on observed cells only |
 | `src/figures.py` | Figures 1-4 |
 | `outputs/tables/` | Every reported statistic, machine-readable |
@@ -66,3 +73,5 @@ Designed and interpreted by Noa Haas. Code and first drafts were written with an
 
 Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from https://epoch.ai/benchmarks
 (5 December 2026). Licensed CC BY 4.0.
+
+SecureBio, AI Benchmarks dashboard, https://securebio.org/benchmarks/ (retrieved 7 December 2026).

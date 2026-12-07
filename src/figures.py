@@ -154,6 +154,60 @@ def fig1b():
     save(fig, "fig1b_category")
 
 
+def fig5():
+    """Out-of-sample test on SecureBio's biology benchmarks."""
+    S = pd.read_csv(T / "stage_e_summary.csv")
+    S = S[S.max_refusal == 25.0].set_index("target")
+    p = pd.read_csv(T / "stage_e_predictions.csv")
+    c = pd.read_csv(T / "stage_c_lowrank_k1.csv")
+    epoch_median = c.heldout_r2_own.median()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.3))
+    v = p[p.target == "VCT"].copy()
+    v["res"] = v.actual - v.predicted
+    a1.plot([0, 70], [0, 70], color=INK2, lw=0.8, ls="--")
+    a1.vlines(v.predicted, v.lo, v.hi, color="#bcd3ef", lw=1.2, zorder=1)
+    a1.scatter(v.predicted, v.actual, s=26, color=S1, edgecolors=SURFACE, linewidths=0.8, zorder=2)
+    lab = pd.concat([v.nsmallest(2, "res"), v.nlargest(2, "res")])
+    for _, r in lab.iterrows():
+        a1.annotate(r.model, (r.predicted, r.actual), xytext=(6, -3 if r.res < 0 else 3), textcoords="offset points",
+                    fontsize=7.5, color=INK, va="center")
+    a1.set_xlim(5, 65); a1.set_ylim(5, 65)
+    a1.set_xlabel("VCT score predicted from Epoch benchmarks only (%)"); a1.set_ylabel("VCT score measured by SecureBio (%)")
+    s = S.loc["VCT"]
+    a1.set_title(f"A. Virology (VCT): predicted vs measured, {int(s.n)} models", loc="left", fontsize=10.5, fontweight="bold")
+    a1.text(6.5, 61, f"Held-out R² {s.r2_lowrank:.2f}  ·  average miss {s.mae_lowrank:.1f} points\n"
+            f"{(v.res.abs() > 5).mean()*100:.0f}% of models missed by more than 5 points", fontsize=8.5, color=INK2, va="top")
+    names = {"BCI": "Bio Capabilities Index", "VCT": "Virology (VCT)", "WCB": "World-Class Biology",
+             "HPCT": "Human Pathogens (HPCT)", "MBCT": "Molecular Biology (MBCT)"}
+    order = S.sort_values("r2_lowrank").index
+    y = np.arange(len(order))
+    a2.barh(y + 0.18, S.loc[order, "r2_lowrank"], height=0.34, color=S1, label="Predicted from the 30 Epoch benchmarks")
+    a2.errorbar(S.loc[order, "r2_lowrank"], y + 0.18, xerr=[S.loc[order, "r2_lowrank"] - S.loc[order, "r2_lowrank_lo"],
+                S.loc[order, "r2_lowrank_hi"] - S.loc[order, "r2_lowrank"]], fmt="none", ecolor=INK2, elinewidth=0.8)
+    a2.barh(y - 0.18, S.loc[order, "r2_date"], height=0.34, color="#c9c9c9", label="Predicted from model release date only")
+    a2.axvline(epoch_median, color=INK, lw=1, ls=":")
+    a2.text(epoch_median + 0.01, len(order) - 0.45, f"typical Epoch benchmark ({epoch_median:.2f})", fontsize=7.5, color=INK)
+    a2.set_yticks(y); a2.set_yticklabels([f"{names[t]}  (n={int(S.loc[t, 'n'])})" for t in order], fontsize=8.5)
+    a2.set_xlim(0, 1); a2.set_xlabel("Held-out R² (share of variation predicted)")
+    a2.legend(loc="lower right", fontsize=7.5, frameon=False)
+    a2.set_title("B. How predictable is each SecureBio measure?", loc="left", fontsize=10.5, fontweight="bold")
+    for ax in (a1, a2):
+        ax.tick_params(length=0)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+    a1.grid(color=GRID, lw=0.6); a1.set_axisbelow(True)
+    a2.grid(axis="x", color=GRID, lw=0.6); a2.set_axisbelow(True)
+    for sp in ("left",):
+        a2.spines[sp].set_visible(False)
+    fig.suptitle("Out-of-sample test: can general capability predict SecureBio's biology benchmarks?", x=0.07, y=1.0,
+                 ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.07, -0.07, "Leave-one-model-out: each model's SecureBio score is hidden and predicted from its Epoch scores and other models' data. "
+             "Vertical lines in A: 80% ranges. Bars in B: 95% bootstrap intervals.\nScores with more than 25% of questions refused are excluded. "
+             "SecureBio data: securebio.org/benchmarks (retrieved 7 Dec 2026); Epoch AI Benchmarking Hub (5 Dec 2026).",
+             fontsize=7.5, color=INK2)
+    save(fig, "fig5_securebio_out_of_sample")
+
+
 METH = [("corr_proxy", "Best single proxy", S2), ("ridge", "Ridge regression", S3), ("lowrank_k1", "Low-rank (1 factor)", S1)]
 
 
@@ -251,6 +305,6 @@ def fig4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig3", fig3), ("fig4", fig4)]:
+    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig5", fig5), ("fig3", fig3), ("fig4", fig4)]:
         if which in (name, "all"):
             fn()

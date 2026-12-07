@@ -1,0 +1,113 @@
+model|developer|released|accessibility|bci|bci_lo|bci_hi|n_benchmarks
+Qwen3 235B-A22B|Alibaba|2025-04-27|Open weights|87.476|85.77|89.69|9
+Qwen3 235B-A22B Thinking|Alibaba|2025-07-25|Open weights|93.866|90.35|97.98|10
+Qwen3 Next 80B A3b Thinking|Alibaba|2025-09-09|Open weights|99.973|97.32|102.52|9
+Qwen3 Next 80B A3b Instruct|Alibaba|2025-09-09|Open weights|89.259|87.65|91.11|9
+Qwen3.5 397B-A17b|Alibaba|2026-02-15|Open weights|108.868|96.50|120.22|7
+Qwen3.6 27B|Alibaba|2026-04-27|Open weights|107.123|95.46|119.12|14
+Qwen3.8 2.4T A95B [xhigh]|Alibaba|2026-08-12|Open weights|150.124|144.69|157.93|8
+Qwen3.8 27B [xhigh]|Alibaba|2026-08-14|Open weights|146.155|140.32|152.89|6
+Claude 2|Anthropic|2023-07-11|API access|67.750|65.05|71.12|9
+Claude Opus 3|Anthropic|2024-03-04|API access|87.772|85.50|90.78|9
+Claude Sonnet 3.5 (Oct '24)|Anthropic|2024-10-22|API access|100.000|100.00|100.00|11
+Claude Haiku 3.5|Anthropic|2024-10-22|API access|61.301|58.59|64.24|10
+Claude Opus 4 [16k]|Anthropic|2025-05-22|API access|123.643|119.22|128.97|13
+Claude Sonnet 4 [16k]|Anthropic|2025-05-22|API access|92.391|87.52|98.40|22
+Claude Opus 4.1 [16k]|Anthropic|2025-08-05|API access|120.664|116.83|125.06|12
+Claude Sonnet 4.5 [16k]|Anthropic|2025-09-29|API access|99.803|95.29|105.53|13
+Claude Haiku 4.5 [16k]|Anthropic|2025-10-15|API access|89.346|85.75|92.90|12
+Claude Opus 4.5 [16k]|Anthropic|2025-11-24|API access|136.616|129.92|143.77|13
+Claude Opus 4.6 [max]|Anthropic|2026-02-05|API access|145.639|140.58|152.30|8
+Claude Opus 4.7 [max]|Anthropic|2026-04-16|API access|142.696|137.41|149.66|9
+Claude Opus 4.8 [max]|Anthropic|2026-05-28|API access|160.772|155.03|168.72|12
+Claude Opus 5 [max]|Anthropic|2026-07-24|API access|172.433|164.51|181.31|14
+Claude Opus 5.5 [max]|Anthropic|2026-09-22|API access|167.923|160.72|176.52|9
+DeepSeek-V3|DeepSeek|2024-12-24|Open weights|92.661|90.08|95.75|7
+DeepSeek R1 (0528)|DeepSeek|2025-05-28|Open weights|104.233|100.32|108.31|8
+DeepSeek-V3.2|DeepSeek|2025-12-01|Open weights|89.687|86.44|92.77|11
+DeepSeek-V4 pro [max]|DeepSeek|2026-04-24|Open weights|127.567|123.04|134.08|5
+DeepSeek-V4 Pro (0813) [max]|DeepSeek|2026-08-13|Open weights|137.936|133.35|143.71|10
+DeepSeek-V4.1 Flash (1017) [max]|DeepSeek|2026-10-17|Open weights|148.287|142.80|154.90|11
+Gemini 1.0 Pro|Google DeepMind|2023-12-06|API access|55.920|52.58|59.01|7
+Gemini 1.5 Pro|Google DeepMind|2024-02-15|API access|82.192|79.05|85.64|7
+Gemini 2.0 Pro (Exp.)|Google DeepMind|2024-12-11|API access|98.224|93.92|101.86|7
+Gemini 2.5 Pro (May '25 Preview) [16k]|Google DeepMind|2025-05-06|API access|100.131|97.44|103.31|7
+Gemini 2.5 Flash [16k]|Google DeepMind|2025-06-01|API access|74.706|73.10|76.40|12
+Gemini 2.5 Pro [16k]|Google DeepMind|2025-06-01|API access|118.434|114.50|122.22|12
+Gemini 3 Pro (Nov '25 Preview) [high]|Google DeepMind|2025-11-18|API access|152.626|143.22|160.27|15
+Gemini 3 Flash (Dec '25 Preview) [high]|Google DeepMind|2025-12-17|API access|139.673|134.79|145.02|12
+Gemini 3.1 Pro (Feb 26' Preview) [high]|Google DeepMind|2026-02-19|API access|163.575|156.12|171.08|15
+Gemma 4 31B|Google DeepMind|2026-04-02|Open weights|98.075|90.08|107.12|12
+Gemini 3.5 Flash [high]|Google DeepMind|2026-05-19|API access|149.882|144.53|157.40|14
+Gemini 3.6 Flash [high]|Google DeepMind|2026-07-21|API access|154.376|148.44|161.73|15
+Gemini 3.7 Flash [high]|Google DeepMind|2026-08-13|API access|163.181|156.84|171.14|15
+Gemini 3.8 Flash [high]|Google DeepMind|2026-09-02|API access|153.461|147.83|160.48|8
+Gemini 4 Argon [high]|Google DeepMind|2026-10-13|API access|173.116|166.13|181.39|10
+Llama 3 70B|Meta|2024-04-18|Open weights|87.641|85.89|90.07|6
+Llama 3.1 405B|Meta|2024-07-23|Open weights|97.799|95.08|100.82|7
+Llama 3.3 70B|Meta|2024-12-06|Open weights|87.794|84.80|91.70|5
+Llama 4 Maverick|Meta|2025-04-05|Open weights|94.847|92.68|97.05|10
+Muse Glimmer 30B [xhigh]|Meta|2026-08-09|Open weights|87.522|85.80|89.90|10
+Mixtral 8x7B|Mistral AI|2023-12-11|Open weights|39.605|35.51|43.17|6
+Mistral Large 2 (Jul '24)|Mistral AI|2024-07-24|Open weights|79.990|77.68|82.33|8
+Mistral Small 3|Mistral AI|2025-01-30|Open weights|76.529|73.63|79.55|7
+Magistral Medium|Mistral AI|2025-06-10|API access|80.290|77.15|83.54|8
+Magistral Small|Mistral AI|2025-06-10|Open weights|44.447|39.95|47.29|9
+Mistral Medium 3.1|Mistral AI|2025-08-12|Open weights|83.171|79.72|86.36|7
+Mistral Large 3|Mistral AI|2025-12-02|Open weights|78.081|75.02|81.34|7
+Mistral Medium 3.5 [high]|Mistral AI|2026-04-29|Open weights|92.145|89.32|94.66|14
+Mistral Large 4 [high]|Mistral AI|2026-10-06|Open weights|144.132|138.59|151.69|13
+Kimi K2 (Jul '25)|Moonshot AI|2025-07-11|Open weights|92.597|90.48|95.44|9
+Kimi K2 (Sep '25)|Moonshot AI|2025-09-05|Open weights|92.973|89.30|95.96|9
+Kimi K2 Thinking|Moonshot AI|2025-11-04|Open weights|112.776|106.23|117.64|7
+Kimi K2.5|Moonshot AI|2026-01-26|Open weights|113.754|106.32|121.40|13
+Kimi K2.6|Moonshot AI|2026-04-20|Open weights|121.150|103.75|133.65|8
+Kimi K3 [max]|Moonshot AI|2026-07-16|Open weights|150.341|144.34|158.10|8
+Kimi K3.1 Pro [max]|Moonshot AI|2026-10-24|Open weights|161.450|154.66|169.33|12
+Nemotron 3 Nano 30B A3B|Nvidia|2025-12-14|Open weights|48.979|43.48|54.27|12
+Nemotron 3 Super 120B A12B|Nvidia|2026-03-11|Open weights|97.306|82.00|112.73|8
+Nemotron 3 Ultra 550B A55B|Nvidia|2026-06-04|Open weights|139.054|133.17|147.19|11
+Nemotron 3.5 Lightning|Nvidia|2026-08-11|Open weights|74.248|71.58|77.10|7
+Nemotron 3.5 Super VL|Nvidia|2026-10-15|Open weights|127.358|123.42|132.29|8
+GPT-3.5 Turbo|OpenAI|2022-11-30|API access|41.153|37.45|44.23|9
+GPT-4|OpenAI|2023-03-15|API access|70.000|70.00|70.00|9
+GPT-4 Turbo|OpenAI|2023-11-06|API access|75.482|73.80|77.51|10
+GPT-4o (Aug '24)|OpenAI|2024-05-13|API access|82.275|80.30|84.80|11
+GPT-4o mini|OpenAI|2024-07-18|API access|52.744|49.75|55.75|11
+GPT-4o (Nov '24)|OpenAI|2024-11-20|API access|83.298|81.46|85.37|12
+o1 [high]|OpenAI|2024-12-05|API access|102.510|100.25|105.28|12
+o3-mini [high]|OpenAI|2025-01-31|API access|102.499|99.69|105.38|9
+GPT-4.5 (Feb '25 Preview)|OpenAI|2025-02-27|API access|112.794|109.75|116.56|11
+GPT-4.1 mini|OpenAI|2025-04-14|API access|86.586|84.22|88.70|12
+GPT-4.1|OpenAI|2025-04-14|API access|95.179|93.05|98.03|12
+GPT-4.1 nano|OpenAI|2025-04-14|API access|62.870|60.29|65.09|12
+o3 [high]|OpenAI|2025-04-16|API access|130.371|126.00|135.27|12
+o4-mini [high]|OpenAI|2025-04-16|API access|119.588|116.10|124.31|12
+GPT-oss 120B [high]|OpenAI|2025-08-05|Open weights|104.732|101.99|107.84|10
+GPT-oss 20B|OpenAI|2025-08-05|Open weights|73.864|70.43|76.99|7
+GPT-5 nano [high]|OpenAI|2025-08-07|API access|93.084|91.17|95.60|12
+GPT-5 [high]|OpenAI|2025-08-07|API access|134.287|129.72|138.90|12
+GPT-5 mini [high]|OpenAI|2025-08-07|API access|113.642|109.74|117.41|12
+GPT-5 pro [high]|OpenAI|2025-10-06|API access|140.278|135.75|147.32|10
+GPT-5.1 [high]|OpenAI|2025-11-13|API access|136.529|131.67|142.43|12
+GPT-5.2 [xhigh]|OpenAI|2025-12-11|API access|143.975|138.41|150.20|8
+GPT-5.4 [xhigh]|OpenAI|2026-03-05|API access|145.429|139.75|152.21|7
+GPT-5.5 [xhigh]|OpenAI|2026-04-24|API access|157.717|151.69|165.73|11
+GPT-5.5 Rosalind [xhigh]|OpenAI|2026-06-03|API access|152.448|147.04|159.04|8
+GPT-5.6 Sol [max]|OpenAI|2026-06-26|API access|168.684|161.46|177.75|11
+GPT-5.6 Terra [max]|OpenAI|2026-07-09|API access|147.807|141.72|154.04|10
+GPT-6 Astra [max]|OpenAI|2026-09-23|API access|164.050|157.64|171.92|11
+GPT-6 Sol [max]|OpenAI|2026-09-29|API access|161.259|155.23|169.15|10
+Beam 1.0 [max]|Reflection|2026-10-16|Open weights|133.487|128.26|139.88|14
+Inkling [xhigh]|Thinking Machines Lab|2026-07-15|Open weights|134.042|129.52|140.22|13
+Inkling Small [xhigh]|Thinking Machines Lab|2026-07-30|Open weights|126.347|119.66|132.77|18
+GLM 5|Z.ai|2026-02-11|Open weights|124.648|120.39|129.22|11
+GLM 5.2 [max]|Z.ai|2026-06-13|Open weights|161.326|153.77|170.54|9
+GLM 5.3 [max]|Z.ai|2026-08-14|Open weights|139.507|133.10|145.75|11
+Grok 2|xAI|2024-08-13|API access|98.971|96.26|101.62|7
+Grok 4|xAI|2025-07-09|API access|127.832|123.53|133.25|7
+Grok 4 Fast Reasoning|xAI|2025-09-19|API access|108.683|105.66|111.93|9
+Grok 4.1 Fast Reasoning|xAI|2025-11-19|API access|107.767|104.86|111.35|10
+Grok 4.1 Fast|xAI|2025-11-19|API access|80.116|77.19|83.61|10
+Grok 4.6 [xhigh]|xAI|2026-08-12|API access|137.534|132.98|143.53|15
+Grok 4.7 [xhigh]|xAI|2026-09-21|API access|138.009|133.16|144.59|11
