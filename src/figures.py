@@ -267,46 +267,40 @@ def fig3():
 
 
 def fig4():
-    """Plain-language figure: ranking trust by estimated gap, vertical columns from close to far apart."""
-    r = pd.read_csv(T / "ranking_by_predicted_gap.csv")
-    r = r[(r.kind == "both") & (r.m == 3)]
-    bands = ["< 5 points", "5-15 points", "> 15 points"]
-    names = ["Close\n(under 5 points)", "Moderately apart\n(5 to 15 points)", "Far apart\n(over 15 points)"]
-    typ = r[r.scenario == "random"].set_index("predicted_gap").loc[bands]
-    new = r[r.scenario == "temporal"].set_index("predicted_gap").loc[bands]
+    """Plain-language figure: ranking accuracy against the gap between two models' estimates (few words; the
+    caption in the note explains the axes). Typical models vs brand-new models, with how common each gap is below."""
+    K = pd.read_csv(T / "ranking_by_gap_curve.csv")
     light = "#84b9f3"
-    fig, ax = plt.subplots(figsize=(8.8, 5.0))
-    x = np.arange(3)
-    for off, src, col, bold in [(-0.19, typ, S1, True), (0.19, new, light, False)]:
-        v, lo, hi = src.accuracy.values * 100, src.lo.values * 100, src.hi.values * 100
-        ax.bar(x + off, v, width=0.36, color=col)
-        ax.errorbar(x + off, v, yerr=[v - lo, hi - v], fmt="none", ecolor=INK2, elinewidth=0.8)
-        for xi, vi, hii in zip(x + off, v, hi):
-            ax.text(xi, hii + 1.5, f"{vi:.0f}%", ha="center", fontsize=10.5 if bold else 9,
-                    fontweight="bold" if bold else "normal", color=INK if bold else INK2)
+    fig, (ax, ah) = plt.subplots(2, 1, figsize=(8.8, 5.4), sharex=True,
+                                 gridspec_kw=dict(height_ratios=[3.2, 1], hspace=0.1))
+    for x0, x1 in [(0, 5), (15, 30)]:
+        ax.axvspan(x0, x1, color="#f4f4f4" if x0 == 0 else "#eef5fd", lw=0, zorder=0)
+    for sc, col, lab in [("random", S1, "Typical models"), ("temporal", light, "Brand-new models")]:
+        k = K[K.scenario == sc]
+        mid = np.where(k.hi_edge > 30, 29, (k.lo_edge + k.hi_edge) / 2)
+        ax.plot(mid, k.accuracy * 100, color=col, lw=2.2, marker="o", ms=5, label=lab, zorder=3)
     ax.axhline(50, color=INK, lw=1, ls=":")
-    ax.text(2.62, 51, "coin flip", fontsize=8, color=INK, ha="right", va="bottom")
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"{n}\n{s*100:.0f}% of comparisons" for n, s in zip(names, typ.share_of_pairs)], fontsize=9.5)
-    for lab in ax.get_xticklabels():
-        lab.set_linespacing(1.4)
-    ax.set_ylim(0, 104); ax.set_yticks([0, 25, 50, 75, 100]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax.set_ylabel("How often the model estimated\nhigher was actually higher")
-    ax.set_xlabel("How far apart the two estimates were", labelpad=10)
+    ax.text(29.6, 49, "coin flip", ha="right", va="top", fontsize=8.5, color=INK)
+    ax.set_ylim(45, 102); ax.set_yticks([50, 60, 70, 80, 90, 100])
+    ax.set_yticklabels([f"{v}%" for v in [50, 60, 70, 80, 90, 100]])
+    ax.set_ylabel("Rank estimation accuracy", fontsize=10.5)
     ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 0.14), fontsize=9, frameon=False)
     ax.tick_params(length=0)
-    for sp in ("top", "right", "left"):
+    for sp in ("top", "right", "left", "bottom"):
         ax.spines[sp].set_visible(False)
-    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=S1, label="Typical models"),
-                       plt.Rectangle((0, 0), 1, 1, color=light, label="Brand-new models (estimated only from older ones)")],
-              loc="upper left", bbox_to_anchor=(-0.02, -0.27), ncol=2, fontsize=8, frameon=False)
-    fig.suptitle("Two AI models took different tests. When can you trust the estimated ranking?", x=0.02, y=1.07, ha="left",
-                 fontsize=13, fontweight="bold")
-    fig.text(0.02, 0.975, "Each model was scored on just 3 benchmarks, chosen at random. We estimated both models on a test neither had taken,\n"
-             "grouped the comparisons by how far apart the two estimates were, and checked against their real scores.",
-             fontsize=9, color=INK2, va="bottom")
-    fig.text(0.02, -0.22, "30 AI benchmarks, 110 model families, Epoch AI Benchmarking Hub (Dec 2026). Lines: 95% bootstrap intervals over models. "
-             "An estimate is not a measurement:\nfor safety-critical tests, run the test.", fontsize=7.5, color=INK2)
+    k = K[K.scenario == "random"]
+    w = np.where(k.hi_edge > 30, 2, k.hi_edge - k.lo_edge)
+    left = np.where(k.hi_edge > 30, 28, k.lo_edge)
+    ah.bar(left + 0.1, k.share * 100, width=w - 0.2, align="edge", color="#c8c8c8")
+    ah.set_ylabel("Share of\ncomparisons", fontsize=9)
+    ah.set_ylim(0, 25); ah.set_yticks([0, 10, 20]); ah.set_yticklabels(["0%", "10%", "20%"], fontsize=8)
+    ah.set_xlim(0, 30); ah.set_xticks([0, 5, 10, 15, 20, 25, 30]); ah.set_xticklabels(["0", "5", "10", "15", "20", "25", "30+"])
+    ah.set_xlabel("Estimation delta (points)", fontsize=10.5)
+    ah.tick_params(length=0)
+    for sp in ("top", "right", "left"):
+        ah.spines[sp].set_visible(False)
+    fig.suptitle("When can you trust an estimated ranking?", x=0.02, y=0.97, ha="left", fontsize=13, fontweight="bold")
     save(fig, "fig4_plain_language")
 
 
