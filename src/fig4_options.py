@@ -42,8 +42,8 @@ def save(fig, name):
     plt.close(fig)
 
 
-def head(fig):
-    fig.suptitle(TITLE, x=0.02, y=1.07, ha="left", fontsize=13, fontweight="bold")
+def head(fig, y=1.07):
+    fig.suptitle(TITLE, x=0.02, y=y, ha="left", fontsize=13, fontweight="bold")
     fig.text(0.02, 0.975, SUB, fontsize=9, color=INK2, va="bottom")
 
 
@@ -141,5 +141,47 @@ def option_c():
     save(fig, "fig4_option_c_curve")
 
 
+def option_d():
+    """Squares along an accuracy axis: one strip of 100 comparisons per group and model type.
+    Each column of 2 squares spans 2 percentage points; filled = ranking right, pale = ranking wrong."""
+    fig, ax = plt.subplots(figsize=(8.8, 4.6))
+    rows = list(zip(BANDS, NAMES))[::-1]  # far apart on top
+    ys = np.arange(len(rows))[::-1] * 1.6
+    sq, gap = 1.0, 0.25  # in percentage-point units along x; each column = 2 points
+    for y0, (b, name) in zip(ys, rows):
+        for k, (src, col, bold) in enumerate([(typ, DARK, True), (new, LIGHT, False)]):
+            n_right = int(round(src.loc[b, "accuracy"] * 100))
+            yb = y0 + (0.28 if k == 0 else -0.42)
+            for i in range(100):
+                c, r_ = divmod(i, 2)
+                filled = i < n_right
+                ax.add_patch(plt.Rectangle((c * 2 + 0.2, yb + r_ * 0.2), 1.6, 0.16,
+                                           facecolor=col if filled else "#ececec", lw=0))
+            ax.text(101.5, yb + 0.18, f"{n_right} of 100 right", va="center", fontsize=10 if bold else 9,
+                    fontweight="bold" if bold else "normal", color=INK if bold else INK2)
+    ax.axvline(50, color=INK, lw=1, ls=":", zorder=3)
+    ax.text(50.6, ys[0] + 0.85, "coin flip", fontsize=8, color=INK)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([f"{n}\n{typ.loc[b, 'share_of_pairs']*100:.0f}% of comparisons" for b, n in rows], fontsize=9.5)
+    for lab in ax.get_yticklabels():
+        lab.set_linespacing(1.4)
+    ax.set_ylabel("How far apart the two estimates were", labelpad=10)
+    ax.set_xlim(0, 118); ax.set_ylim(ys[-1] - 0.8, ys[0] + 1.0)
+    ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("How often the model estimated higher was actually higher (each square = 1 comparison in 100)")
+    clean(ax)
+    ax.spines["bottom"].set_bounds(0, 100)
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=DARK, label="Typical models"),
+                       plt.Rectangle((0, 0), 1, 1, color=LIGHT, label="Brand-new models (estimated only from older ones)"),
+                       plt.Rectangle((0, 0), 1, 1, color="#ececec", label="Ranking wrong")],
+              loc="upper left", bbox_to_anchor=(-0.02, -0.16), ncol=3, fontsize=8, frameon=False)
+    head(fig, y=1.085)
+    fig.text(0.02, -0.13, FOOT, fontsize=7.5, color=INK2)
+    save(fig, "fig4_option_d_squares")
+
+
 if __name__ == "__main__":
-    option_a(); option_b(); option_c()
+    which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    for name, fn in [("a", option_a), ("b", option_b), ("c", option_c), ("d", option_d)]:
+        if which in (name, "all"):
+            fn()
