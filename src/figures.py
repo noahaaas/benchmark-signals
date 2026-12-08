@@ -268,6 +268,7 @@ def fig3():
 
 def fig4():
     r = pd.read_csv(T / "ranking_by_predicted_gap.csv")
+    r = r[r.kind == "both"]
     q = r[(r.scenario == "random") & (r.m == 3)].set_index("predicted_gap")
     qt = r[(r.scenario == "temporal") & (r.m == 3)].set_index("predicted_gap")
     bins = [("> 15 points", "Estimates far apart\n(more than 15 points)"),

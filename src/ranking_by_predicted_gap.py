@@ -1,7 +1,8 @@
 """Ranking accuracy by PREDICTED gap: what a reader holding two estimates can act on.
 
 Pairs of held-out test models from the same fit (Stage D, observed sets drawn at random, low-rank 1-factor model)
-are compared on a benchmark neither had observed. Pairs are binned by the absolute gap between the two ESTIMATES,
+are compared on a benchmark neither had observed (kind="both": two estimates). Check (kind="mixed"): model A's real
+score against model B's estimate, i.e. one model measured and one estimated; the reader's gap is |real A - estimate B|. Pairs are binned by the absolute gap between the two ESTIMATES,
 and accuracy = share of pairs where the model estimated higher was actually higher (measured ties dropped).
 Uncertainty: 95% bootstrap interval resampling models (all pairs of a drawn model go with it).
 
@@ -30,14 +31,20 @@ for (sc, m, rep, fold), g in R.groupby(["scenario", "m", "rep", "fold"]):
         i, j = np.triu_indices(len(t), 1)
         keep = t[i] != t[j]
         i, j = i[keep], j[keep]
-        rows.append(pd.DataFrame(dict(scenario=sc, m=m, bench=b, a=mod[i], b=mod[j],
+        rows.append(pd.DataFrame(dict(kind="both", scenario=sc, m=m, bench=b, a=mod[i], b=mod[j],
                                       pgap=np.abs(p[i] - p[j]) * 100, tgap=np.abs(t[i] - t[j]) * 100,
                                       correct=(np.sign(p[i] - p[j]) == np.sign(t[i] - t[j])).astype(float))))
+        # mixed: both orders (A measured, B estimated) and (B measured, A estimated)
+        for x, y in ((i, j), (j, i)):
+            rows.append(pd.DataFrame(dict(kind="mixed", scenario=sc, m=m, bench=b, a=mod[x], b=mod[y],
+                                          pgap=np.abs(t[x] - p[y]) * 100, tgap=np.abs(t[x] - t[y]) * 100,
+                                          correct=(np.sign(t[x] - p[y]) == np.sign(t[x] - t[y])).astype(float))))
 D = pd.concat(rows, ignore_index=True)
 D["pbin"] = pd.cut(D.pgap, BINS, labels=LABELS, right=False)
 rng = np.random.default_rng(SEED)
 out = []
-for (sc, m), g in D.groupby(["scenario", "m"]):
+D = D[D.m == 3]  # the setting reported in the note and figure
+for (kind, sc, m), g in D.groupby(["kind", "scenario", "m"]):
     models = np.unique(np.r_[g.a.values, g.b.values])
     for lab in LABELS:
         h = g[g.pbin == lab]
@@ -49,8 +56,17 @@ for (sc, m), g in D.groupby(["scenario", "m"]):
             hh = h[h.a.isin(s) & h.b.isin(s)]
             if len(hh):
                 vals.append(hh.correct.mean())
-        out.append(dict(scenario=sc, m=m, predicted_gap=lab, accuracy=h.correct.mean(), n_pairs=len(h),
+        out.append(dict(kind=kind, scenario=sc, m=m, predicted_gap=lab, accuracy=h.correct.mean(), n_pairs=len(h),
                         share_of_pairs=len(h) / len(g), lo=np.percentile(vals, 2.5), hi=np.percentile(vals, 97.5)))
 O = pd.DataFrame(out)
 O.to_csv(T / "ranking_by_predicted_gap.csv", index=False)
-print(O[O.m == 3].round(3).to_string(index=False))
+print(O.round(3).to_string(index=False))
+
+# Finer curve for the figure: accuracy by 2-point bins of the estimated gap (two estimates), plus share of comparisons
+C = D[D.kind == "both"].copy()
+edges = np.r_[np.arange(0, 30, 2), 100]
+C["bin"] = pd.cut(C.pgap, edges, right=False)
+K = C.groupby(["scenario", "bin"], observed=True).agg(accuracy=("correct", "mean"), n_pairs=("correct", "size")).reset_index()
+K["lo_edge"] = [b.left for b in K.bin]; K["hi_edge"] = [b.right for b in K.bin]
+K["share"] = K.n_pairs / K.groupby("scenario").n_pairs.transform("sum")
+K.drop(columns="bin").to_csv(T / "ranking_by_gap_curve.csv", index=False)

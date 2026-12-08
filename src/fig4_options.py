@@ -1,0 +1,145 @@
+"""Draft alternatives for Figure 4 (ranking trust by estimated gap). Outputs to outputs/figures/drafts/.
+
+Usage: python -I src/fig4_options.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from figures import INK, INK2, GRID, T, ROOT  # noqa: E402
+
+OUT = ROOT / "outputs" / "figures" / "drafts"
+OUT.mkdir(parents=True, exist_ok=True)
+DARK, LIGHT, WRONG = "#257de0", "#84b9f3", "#ec4647"
+TITLE = "Two AI models took different tests. When can you trust the estimated ranking?"
+SUB = ("Each model was scored on just 3 benchmarks, chosen at random. We estimated both models on a test neither had taken,\n"
+       "grouped the comparisons by how far apart the two estimates were, and checked against their real scores.")
+FOOT = "30 AI benchmarks, 110 model families, Epoch AI Benchmarking Hub (Dec 2026)."
+
+r = pd.read_csv(T / "ranking_by_predicted_gap.csv")
+r = r[r.kind == "both"]
+BANDS = ["< 5 points", "5-15 points", "> 15 points"]
+NAMES = ["Close\n(under 5 points)", "Moderately apart\n(5 to 15 points)", "Far apart\n(over 15 points)"]
+typ = r[r.scenario == "random"].set_index("predicted_gap").loc[BANDS]
+new = r[r.scenario == "temporal"].set_index("predicted_gap").loc[BANDS]
+
+
+def clean(ax, keep=("bottom",)):
+    for sp in ("top", "right", "left", "bottom"):
+        ax.spines[sp].set_visible(sp in keep)
+    ax.tick_params(length=0)
+
+
+def save(fig, name):
+    for ext in ("png", "svg"):
+        fig.savefig(OUT / f"{name}.{ext}", dpi=220 if ext == "png" else None, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def head(fig):
+    fig.suptitle(TITLE, x=0.02, y=1.07, ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.02, 0.975, SUB, fontsize=9, color=INK2, va="bottom")
+
+
+def option_a():
+    """Vertical columns: close -> far, left to right, so trust visibly climbs."""
+    fig, ax = plt.subplots(figsize=(8.8, 5.0))
+    x = np.arange(3)
+    for off, src, col, bold in [(-0.19, typ, DARK, True), (0.19, new, LIGHT, False)]:
+        v, lo, hi = src.accuracy.values * 100, src.lo.values * 100, src.hi.values * 100
+        ax.bar(x + off, v, width=0.36, color=col)
+        ax.errorbar(x + off, v, yerr=[v - lo, hi - v], fmt="none", ecolor=INK2, elinewidth=0.8)
+        for xi, vi, hii in zip(x + off, v, hi):
+            ax.text(xi, hii + 1.5, f"{vi:.0f}%", ha="center", fontsize=10.5 if bold else 9,
+                    fontweight="bold" if bold else "normal", color=INK if bold else INK2)
+    ax.axhline(50, color=INK, lw=1, ls=":")
+    ax.text(2.62, 51, "coin flip", fontsize=8, color=INK, ha="right", va="bottom")
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{n}\n{s*100:.0f}% of comparisons" for n, s in zip(NAMES, typ.share_of_pairs)], fontsize=9.5)
+    for lab in ax.get_xticklabels():
+        lab.set_linespacing(1.4)
+    ax.set_ylim(0, 104); ax.set_yticks([0, 25, 50, 75, 100]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_ylabel("How often the model estimated\nhigher was actually higher")
+    ax.set_xlabel("How far apart the two estimates were", labelpad=10)
+    ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    clean(ax)
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=DARK, label="Typical models"),
+                       plt.Rectangle((0, 0), 1, 1, color=LIGHT, label="Brand-new models (estimated only from older ones)")],
+              loc="upper left", bbox_to_anchor=(-0.02, -0.27), ncol=2, fontsize=8, frameon=False)
+    head(fig)
+    fig.text(0.02, -0.17, FOOT + " Lines: 95% bootstrap intervals over models.", fontsize=7.5, color=INK2)
+    save(fig, "fig4_option_a_vertical")
+
+
+def option_b():
+    """Waffle: out of 100 comparisons in each band, how many rankings came out wrong."""
+    fig, axes = plt.subplots(1, 3, figsize=(8.8, 3.4))
+    for ax, b, name in zip(axes, BANDS, NAMES):
+        wrong = int(round((1 - typ.loc[b, "accuracy"]) * 100))
+        wrong_new = int(round((1 - new.loc[b, "accuracy"]) * 100))
+        k = 0
+        for row in range(10):
+            for col in range(10):
+                c = WRONG if k < wrong else DARK
+                ax.add_patch(plt.Rectangle((col, 9 - row), 0.82, 0.82, color=c, lw=0))
+                k += 1
+        ax.set_xlim(-0.2, 10); ax.set_ylim(-0.2, 10); ax.set_aspect("equal"); ax.axis("off")
+        ax.text(4.9, 10.5, name.replace("\n", " "), ha="center", fontsize=10, fontweight="bold", color=INK)
+        ax.text(4.9, -0.9, f"{wrong} of 100 wrong", ha="center", va="top", fontsize=12, fontweight="bold", color=INK)
+        ax.text(4.9, -2.3, f"brand-new models: {wrong_new} of 100\n{typ.loc[b, 'share_of_pairs']*100:.0f}% of all comparisons",
+                ha="center", va="top", fontsize=8.5, color=INK2, linespacing=1.5)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=DARK, label="Ranking right"),
+               plt.Rectangle((0, 0), 1, 1, color=WRONG, label="Ranking wrong")]
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.02, -0.22), ncol=2, fontsize=8.5, frameon=False)
+    fig.subplots_adjust(wspace=0.25, top=0.86, bottom=0.08, left=0.02, right=0.98)
+    fig.suptitle(TITLE, x=0.02, y=1.165, ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.02, 1.0, SUB, fontsize=9, color=INK2, va="bottom")
+    fig.text(0.02, -0.28, FOOT + " Each square is one comparison in 100 from that group (typical models).",
+             fontsize=7.5, color=INK2)
+    save(fig, "fig4_option_b_waffle")
+
+
+def option_c():
+    """Continuous curve: accuracy vs estimated gap, with how common each gap is underneath."""
+    K = pd.read_csv(T / "ranking_by_gap_curve.csv")
+    fig, (ax, ah) = plt.subplots(2, 1, figsize=(8.8, 5.6), sharex=True, gridspec_kw=dict(height_ratios=[3, 1], hspace=0.12))
+    for sc, col, lab in [("random", DARK, "Typical models"), ("temporal", LIGHT, "Brand-new models (estimated only from older ones)")]:
+        k = K[K.scenario == sc]
+        mid = np.where(k.hi_edge > 30, 29, (k.lo_edge + k.hi_edge) / 2)
+        ax.plot(mid, k.accuracy * 100, color=col, lw=2, marker="o", ms=4.5, label=lab)
+    for x0, x1 in [(0, 5), (15, 30)]:
+        ax.axvspan(x0, x1, color="#f3f3f3" if x0 == 0 else "#eef5fd", lw=0, zorder=0)
+    ax.text(2.5, 101, "close call", ha="center", fontsize=8, color=INK2)
+    ax.text(22.5, 101, "trustworthy", ha="center", fontsize=8, color=INK2)
+    ax.axhline(50, color=INK, lw=1, ls=":"); ax.text(29.5, 51, "coin flip", ha="right", fontsize=8, color=INK)
+    ax.axhline(90, color=INK2, lw=0.6, ls="--")
+    ax.annotate("9 in 10 right once the estimates\nare about 14 points apart", xy=(14.5, 90), xytext=(17, 70),
+                fontsize=8.5, color=INK, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7))
+    ax.set_ylim(45, 105); ax.set_yticks([50, 60, 70, 80, 90, 100]); ax.set_yticklabels([f"{v}%" for v in [50, 60, 70, 80, 90, 100]])
+    ax.set_ylabel("Estimated-higher model\nwas actually higher")
+    ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 0.1), fontsize=8, frameon=False)
+    clean(ax, keep=())
+    k = K[K.scenario == "random"]
+    w = np.where(k.hi_edge > 30, 2, k.hi_edge - k.lo_edge)
+    left = np.where(k.hi_edge > 30, 28, k.lo_edge)
+    ah.bar(left + 0.1, k.share * 100, width=w - 0.2, align="edge", color="#c8c8c8")
+    ah.text(29, k.share.values[-1] * 100 + 1, f"{k.share.values[-1]*100:.0f}%\n(28+)", ha="center", fontsize=7.5, color=INK2)
+    ah.set_ylabel("Share of\ncomparisons", fontsize=8.5)
+    ah.set_ylim(0, 30); ah.set_yticks([0, 10, 20]); ah.set_yticklabels(["0%", "10%", "20%"], fontsize=8)
+    ah.set_xlim(0, 30); ah.set_xticks([0, 5, 10, 15, 20, 25, 30]); ah.set_xticklabels(["0", "5", "10", "15", "20", "25", "30+"])
+    ah.set_xlabel("How far apart the two estimates were (percentage points)")
+    clean(ah)
+    head(fig)
+    fig.text(0.02, -0.04, FOOT + " Points: 2-point bins; the last bin pools gaps of 28 points and more.", fontsize=7.5, color=INK2)
+    save(fig, "fig4_option_c_curve")
+
+
+if __name__ == "__main__":
+    option_a(); option_b(); option_c()
