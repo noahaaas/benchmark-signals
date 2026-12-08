@@ -84,7 +84,8 @@ O.to_csv(T / "ranking_by_predicted_gap.csv", index=False)
 print(O.round(3).to_string(index=False))
 
 # Finer curve for the figure: accuracy by 2-point bins of the estimated gap (two estimates), plus share of comparisons
-C = D[D.kind == "both"].copy()
+C = D[(D.kind == "both") | (D.kind == "new_vs_old")].copy()
+C.loc[C.kind == "new_vs_old", "scenario"] = "new_vs_old"
 edges = np.r_[np.arange(0, 30, 2), 100]
 C["bin"] = pd.cut(C.pgap, edges, right=False)
 K = C.groupby(["scenario", "bin"], observed=True).agg(accuracy=("correct", "mean"), n_pairs=("correct", "size")).reset_index()

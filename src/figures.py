@@ -275,7 +275,8 @@ def fig4():
                                  gridspec_kw=dict(height_ratios=[3.2, 1], hspace=0.1))
     for x0, x1 in [(0, 5), (15, 30)]:
         ax.axvspan(x0, x1, color="#f4f4f4" if x0 == 0 else "#eef5fd", lw=0, zorder=0)
-    for sc, col, lab in [("random", S1, "Typical models"), ("temporal", light, "Brand-new models")]:
+    for sc, col, lab in [("random", S1, "Typical models"), ("temporal", light, "Brand-new models"),
+                         ("new_vs_old", "#e8732c", "Brand-new vs older, measured model")]:
         k = K[K.scenario == sc]
         mid = np.where(k.hi_edge > 30, 29, (k.lo_edge + k.hi_edge) / 2)
         ax.plot(mid, k.accuracy * 100, color=col, lw=2.2, marker="o", ms=5, label=lab, zorder=3)
