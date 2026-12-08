@@ -180,8 +180,40 @@ def option_d():
     save(fig, "fig4_option_d_squares")
 
 
+def option_e():
+    """Option B with axes and few words: each 10x10 grid is 100 comparisons, right rankings filled from the bottom,
+    so the height of the blue reads off the accuracy axis."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    labels = ["Under 5", "5 to 15", "Over 15"]
+    cell, pad, step = 1.0, 0.16, 13.5
+    for gi, b in enumerate(BANDS):
+        n_right = int(round(typ.loc[b, "accuracy"] * 100))
+        x0 = gi * step
+        for k in range(100):
+            row, col = divmod(k, 10)
+            ax.add_patch(plt.Rectangle((x0 + col + pad / 2, row + pad / 2), cell - pad, cell - pad,
+                                       facecolor=DARK if k < n_right else WRONG, lw=0))
+        ax.text(x0 + 5, 10.3, f"{n_right}%", ha="center", va="bottom",
+                fontsize=12, fontweight="bold", color=INK)
+    ax.axhline(5, color=INK, lw=1, ls=":", zorder=3)
+    ax.text(2 * step + 10.5, 5, "coin\nflip", va="center", fontsize=8, color=INK)
+    ax.set_xlim(-0.5, 2 * step + 13); ax.set_ylim(0, 11.2)
+    ax.set_xticks([gi * step + 5 for gi in range(3)]); ax.set_xticklabels(labels, fontsize=10.5)
+    ax.set_yticks([0, 2.5, 5, 7.5, 10]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_ylabel("Rank estimation accuracy", fontsize=10.5)
+    ax.set_xlabel("Estimation delta between the two models (points)", fontsize=10.5, labelpad=8)
+    clean(ax, keep=())
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=DARK, label="Ranking right"),
+                       plt.Rectangle((0, 0), 1, 1, color=WRONG, label="Ranking wrong")],
+              loc="upper left", bbox_to_anchor=(0, -0.16), ncol=2, fontsize=9, frameon=False)
+    fig.suptitle("When can you trust an estimated ranking?", x=0.02, y=1.0, ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.02, -0.12, "Each square: 1 comparison in 100. Epoch AI Benchmarking Hub, Dec 2026.", ha="left",
+             fontsize=7.5, color=INK2)
+    save(fig, "fig4_option_e_squares_axes")
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("a", option_a), ("b", option_b), ("c", option_c), ("d", option_d)]:
+    for name, fn in [("a", option_a), ("b", option_b), ("c", option_c), ("d", option_d), ("e", option_e)]:
         if which in (name, "all"):
             fn()
