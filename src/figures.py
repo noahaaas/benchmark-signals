@@ -272,6 +272,53 @@ def fig5b():
     save(fig, "fig5b_securebio_predictability")
 
 
+def fig5_brief():
+    """Brief version of Figure 5: virology predicted vs measured (A) and all five measures vs release date (B), wide."""
+    S = pd.read_csv(T / "stage_e_summary.csv")
+    S = S[S.max_refusal == 25.0].set_index("target")
+    s = S.loc["VCT"]
+    p = pd.read_csv(T / "stage_e_predictions.csv")
+    v = p[p.target == "VCT"].copy(); v["res"] = v.actual - v.predicted
+    c = pd.read_csv(T / "stage_c_lowrank_k1.csv"); epoch_median = c.heldout_r2_own.median()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.85), gridspec_kw=dict(width_ratios=[1, 1.25], wspace=0.42))
+    a1.plot([0, 70], [0, 70], color=INK2, lw=0.9, ls="--")
+    a1.text(13, 8.5, "perfect prediction", fontsize=8, color=INK2, ha="left", va="center")
+    a1.vlines(v.predicted, v.lo, v.hi, color="#bcd3ef", lw=1.2, zorder=1)
+    a1.scatter(v.predicted, v.actual, s=26, color=S1, edgecolors=SURFACE, linewidths=0.8, zorder=2)
+    lab = pd.concat([v.nsmallest(2, "res"), v.nlargest(2, "res")])
+    for _, r in lab.iterrows():
+        a1.annotate(r.model, (r.predicted, r.actual), xytext=(-6, 4) if r.res > 0 else (6, -3), textcoords="offset points",
+                    fontsize=7.5, color=INK, va="bottom" if r.res > 0 else "center", ha="right" if r.res > 0 else "left")
+    a1.text(6.5, 63, f"R² {s.r2_lowrank:.2f} · average miss {s.mae_lowrank:.1f} pts\n{int(s.n)} models", fontsize=8.5, color=INK, va="top", ha="left")
+    a1.set_xlim(5, 65); a1.set_ylim(5, 65)
+    a1.set_xlabel("Predicted from general capability (%)"); a1.set_ylabel("Measured by SecureBio (%)")
+    a1.set_title("A. Virology scores track general capability", loc="left", fontsize=11, fontweight="bold", color=INK)
+    a1.tick_params(length=0)
+    for sp in ("top", "right"): a1.spines[sp].set_visible(False)
+    a1.grid(color=GRID, lw=0.6); a1.set_axisbelow(True)
+    names = {"BCI": "Bio Capabilities Index", "VCT": "Virology", "WCB": "World-Class Biology",
+             "HPCT": "Human Pathogens", "MBCT": "Molecular Biology"}
+    order = S.sort_values("r2_lowrank").index; y = np.arange(len(order))
+    a2.barh(y + 0.18, S.loc[order, "r2_lowrank"], height=0.34, color=S1, label="General capability")
+    a2.errorbar(S.loc[order, "r2_lowrank"], y + 0.18, xerr=[S.loc[order, "r2_lowrank"] - S.loc[order, "r2_lowrank_lo"],
+                S.loc[order, "r2_lowrank_hi"] - S.loc[order, "r2_lowrank"]], fmt="none", ecolor=INK2, elinewidth=0.8)
+    a2.barh(y - 0.18, S.loc[order, "r2_date"], height=0.34, color="#c9c9c9", label="Release date only")
+    for yi, t in zip(y, order):
+        a2.text(S.loc[t, "r2_lowrank_hi"] + 0.015, yi + 0.18, f"{S.loc[t, 'r2_lowrank']:.2f}", va="center", fontsize=8.5, fontweight="bold", color=INK)
+        a2.text(S.loc[t, "r2_date"] + 0.015, yi - 0.18, f"{S.loc[t, 'r2_date']:.2f}", va="center", fontsize=8, color=INK2)
+    a2.axvline(epoch_median, color=INK, lw=1, ls=":")
+    a2.text(epoch_median + 0.01, len(order) - 0.45, f"typical Epoch benchmark ({epoch_median:.2f})", fontsize=7.5, color=INK, va="center")
+    a2.set_yticks(y); a2.set_yticklabels([names[t] for t in order])
+    a2.set_xlim(0, 1); a2.set_ylim(-0.6, len(order) - 0.2)
+    a2.set_xlabel("Share of variation predicted (R²)")
+    a2.legend(loc="upper center", bbox_to_anchor=(0.4, -0.16), ncol=2, fontsize=8.5, frameon=False, title="Predicted from:", title_fontsize=8.5)
+    a2.set_title("B. Every biology test beats release date", loc="left", fontsize=11, fontweight="bold", color=INK)
+    a2.tick_params(length=0)
+    for sp in ("top", "right", "left"): a2.spines[sp].set_visible(False)
+    a2.grid(axis="x", color=GRID, lw=0.6); a2.set_axisbelow(True)
+    save(fig, "fig5_brief")
+
+
 METH = [("corr_proxy", "Best single proxy", S2), ("ridge", "Ridge regression", S3), ("lowrank_k1", "Low-rank (1 factor)", S1)]
 
 
@@ -335,7 +382,7 @@ def fig4():
     caption in the note explains the axes). Typical models vs brand-new models, with how common each gap is below."""
     K = pd.read_csv(T / "ranking_by_gap_curve.csv")
     light = "#84b9f3"
-    fig, (ax, ah) = plt.subplots(2, 1, figsize=(8.8, 5.4), sharex=True,
+    fig, (ax, ah) = plt.subplots(2, 1, figsize=(10, 3.6), sharex=True,
                                  gridspec_kw=dict(height_ratios=[3.2, 1], hspace=0.1))
     for x0, x1 in [(0, 5), (15, 30)]:
         ax.axvspan(x0, x1, color="#f4f4f4" if x0 == 0 else "#eef5fd", lw=0, zorder=0)
@@ -372,6 +419,6 @@ def fig4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig5", fig5), ("fig3", fig3), ("fig4", fig4), ("fig5a", fig5a), ("fig5b", fig5b)]:
+    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig5", fig5), ("fig3", fig3), ("fig4", fig4), ("fig5a", fig5a), ("fig5b", fig5b), ("fig5_brief", fig5_brief)]:
         if which in (name, "all"):
             fn()
