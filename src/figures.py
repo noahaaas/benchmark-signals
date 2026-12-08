@@ -267,41 +267,45 @@ def fig3():
 
 
 def fig4():
+    """Plain-language figure: ranking trust by estimated gap, vertical columns from close to far apart."""
     r = pd.read_csv(T / "ranking_by_predicted_gap.csv")
-    r = r[r.kind == "both"]
-    q = r[(r.scenario == "random") & (r.m == 3)].set_index("predicted_gap")
-    qt = r[(r.scenario == "temporal") & (r.m == 3)].set_index("predicted_gap")
-    bins = [("> 15 points", "Estimates far apart\n(more than 15 points)"),
-            ("5-15 points", "Estimates moderately apart\n(5 to 15 points)"),
-            ("< 5 points", "Estimates close\n(less than 5 points)")]
-    fig, ax = plt.subplots(figsize=(8.8, 4.9))
-    y = np.arange(len(bins))[::-1] * 1.15
-    for yi, (b, lab) in zip(y, bins):
-        for off, src, col, bold in [(0.2, q, S1, True), (-0.2, qt, "#84b9f3", False)]:
-            v, lo, hi = src.loc[b, "accuracy"] * 100, src.loc[b, "lo"] * 100, src.loc[b, "hi"] * 100
-            ax.barh(yi + off, v, height=0.36, color=col)
-            ax.errorbar(v, yi + off, xerr=[[v - lo], [hi - v]], fmt="none", ecolor=INK2, elinewidth=0.8)
-            ax.text(hi + 1.2, yi + off, f"{v:.0f}%", va="center", fontsize=10 if bold else 9,
+    r = r[(r.kind == "both") & (r.m == 3)]
+    bands = ["< 5 points", "5-15 points", "> 15 points"]
+    names = ["Close\n(under 5 points)", "Moderately apart\n(5 to 15 points)", "Far apart\n(over 15 points)"]
+    typ = r[r.scenario == "random"].set_index("predicted_gap").loc[bands]
+    new = r[r.scenario == "temporal"].set_index("predicted_gap").loc[bands]
+    light = "#84b9f3"
+    fig, ax = plt.subplots(figsize=(8.8, 5.0))
+    x = np.arange(3)
+    for off, src, col, bold in [(-0.19, typ, S1, True), (0.19, new, light, False)]:
+        v, lo, hi = src.accuracy.values * 100, src.lo.values * 100, src.hi.values * 100
+        ax.bar(x + off, v, width=0.36, color=col)
+        ax.errorbar(x + off, v, yerr=[v - lo, hi - v], fmt="none", ecolor=INK2, elinewidth=0.8)
+        for xi, vi, hii in zip(x + off, v, hi):
+            ax.text(xi, hii + 1.5, f"{vi:.0f}%", ha="center", fontsize=10.5 if bold else 9,
                     fontweight="bold" if bold else "normal", color=INK if bold else INK2)
-        ax.text(101.5, yi, f"{q.loc[b, 'share_of_pairs']*100:.0f}% of\ncomparisons", va="center", fontsize=7.5, color=INK2)
-    ax.axvline(50, color=INK, lw=1, ls=":")
-    ax.text(50.5, y[0] + 0.66, "coin flip", fontsize=8, color=INK)
-    ax.set_yticks(y); ax.set_yticklabels([b[1] for b in bins], fontsize=9.5)
-    ax.set_xlim(0, 112); ax.set_xticks([0, 25, 50, 75, 100]); ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
-    ax.set_xlabel("How often the model estimated higher was actually higher")
+    ax.axhline(50, color=INK, lw=1, ls=":")
+    ax.text(2.62, 51, "coin flip", fontsize=8, color=INK, ha="right", va="bottom")
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{n}\n{s*100:.0f}% of comparisons" for n, s in zip(names, typ.share_of_pairs)], fontsize=9.5)
+    for lab in ax.get_xticklabels():
+        lab.set_linespacing(1.4)
+    ax.set_ylim(0, 104); ax.set_yticks([0, 25, 50, 75, 100]); ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax.set_ylabel("How often the model estimated\nhigher was actually higher")
+    ax.set_xlabel("How far apart the two estimates were", labelpad=10)
+    ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.tick_params(length=0)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
-    ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=S1, label="Typical models"),
-               plt.Rectangle((0, 0), 1, 1, color="#84b9f3", label="Brand-new models (estimate built only from older ones)")]
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(-0.02, -0.16), ncol=2, fontsize=8, frameon=False)
-    fig.suptitle("Two AI models took different tests. When can you trust the estimated ranking?", x=0.02, y=1.06, ha="left",
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=S1, label="Typical models"),
+                       plt.Rectangle((0, 0), 1, 1, color=light, label="Brand-new models (estimated only from older ones)")],
+              loc="upper left", bbox_to_anchor=(-0.02, -0.27), ncol=2, fontsize=8, frameon=False)
+    fig.suptitle("Two AI models took different tests. When can you trust the estimated ranking?", x=0.02, y=1.07, ha="left",
                  fontsize=13, fontweight="bold")
-    fig.text(0.02, 0.97, "Each model was scored on just 3 benchmarks, chosen at random, so two models usually share none. "
-             "We estimated both on a test neither\nhad taken, grouped the comparisons by how far apart the two estimates were, "
-             "and checked against their real scores.", fontsize=9, color=INK2)
-    fig.text(0.02, -0.12, "30 AI benchmarks, 110 model families, Epoch AI Benchmarking Hub (Dec 2026). Lines: 95% bootstrap intervals over models. "
+    fig.text(0.02, 0.975, "Each model was scored on just 3 benchmarks, chosen at random. We estimated both models on a test neither had taken,\n"
+             "grouped the comparisons by how far apart the two estimates were, and checked against their real scores.",
+             fontsize=9, color=INK2, va="bottom")
+    fig.text(0.02, -0.22, "30 AI benchmarks, 110 model families, Epoch AI Benchmarking Hub (Dec 2026). Lines: 95% bootstrap intervals over models. "
              "An estimate is not a measurement:\nfor safety-critical tests, run the test.", fontsize=7.5, color=INK2)
     save(fig, "fig4_plain_language")
 
