@@ -29,7 +29,7 @@ using the Epoch AI Benchmarking Hub (download of 5 December 2026).
   molecular biology and human-pathogen tests are less predictable (0.64-0.69), and some open-weight models score well
   above their prediction.
 
-The full write-up is the research note; `outputs/figures/` holds the four figures (PNG and SVG).
+The full write-up is [docs/research_note.md](docs/research_note.md); `outputs/figures/` holds the figures (PNG and SVG).
 
 ## Reproduce
 
