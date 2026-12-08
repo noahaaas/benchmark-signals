@@ -17,4 +17,6 @@ $PY src/securebio_load.py    # SecureBio biology scores -> Epoch model families
 $PY src/stage_e.py           # out-of-sample test on SecureBio benchmarks
 $PY src/stage_d.py           # proxy prediction under four missingness scenarios
 $PY src/stage_d_summary.py   # accuracy, calibration, ranking tables
+$PY src/ranking_by_predicted_gap.py  # ranking accuracy by estimated gap (figure 4)
+$PY src/stage_e_overlap_check.py    # SecureBio test without GPQA Diamond and HLE
 $PY src/figures.py all       # figures 1, 1b, 2-5 (PNG + SVG)
