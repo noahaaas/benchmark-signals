@@ -208,6 +208,70 @@ def fig5():
     save(fig, "fig5_securebio_out_of_sample")
 
 
+def fig5a():
+    """Brief version, panel A alone: VCT predicted vs measured (few words; the note explains)."""
+    S = pd.read_csv(T / "stage_e_summary.csv")
+    s = S[(S.max_refusal == 25.0) & (S.target == "VCT")].iloc[0]
+    p = pd.read_csv(T / "stage_e_predictions.csv")
+    v = p[p.target == "VCT"].copy()
+    v["res"] = v.actual - v.predicted
+    fig, a1 = plt.subplots(figsize=(7.2, 5.4))
+    a1.plot([0, 70], [0, 70], color=INK2, lw=0.9, ls="--")
+    a1.text(58, 61.5, "perfect\nprediction", fontsize=8, color=INK2, ha="center", va="bottom", rotation=0)
+    a1.vlines(v.predicted, v.lo, v.hi, color="#bcd3ef", lw=1.2, zorder=1)
+    a1.scatter(v.predicted, v.actual, s=30, color=S1, edgecolors=SURFACE, linewidths=0.8, zorder=2)
+    lab = pd.concat([v.nsmallest(2, "res"), v.nlargest(2, "res")])
+    for _, r in lab.iterrows():
+        a1.annotate(r.model, (r.predicted, r.actual), xytext=(-6, 4) if r.res > 0 else (6, -3), textcoords="offset points",
+                    fontsize=8, color=INK, va="bottom" if r.res > 0 else "center", ha="right" if r.res > 0 else "left")
+    a1.text(6.5, 61, f"R² {s.r2_lowrank:.2f}  ·  average miss {s.mae_lowrank:.1f} points  ·  {int(s.n)} models",
+            fontsize=9, color=INK, va="top")
+    a1.set_xlim(5, 65); a1.set_ylim(5, 65)
+    a1.set_xlabel("Predicted from general capability (%)", fontsize=10.5)
+    a1.set_ylabel("Measured by SecureBio (%)", fontsize=10.5)
+    a1.tick_params(length=0)
+    for sp in ("top", "right"):
+        a1.spines[sp].set_visible(False)
+    a1.grid(color=GRID, lw=0.6); a1.set_axisbelow(True)
+    fig.suptitle("Virology scores track general capability", x=0.02, y=0.97, ha="left", fontsize=13, fontweight="bold")
+    save(fig, "fig5a_vct_predicted_vs_measured")
+
+
+def fig5b():
+    """Brief version, panel B alone: predictability of each SecureBio measure, vs release date only."""
+    S = pd.read_csv(T / "stage_e_summary.csv")
+    S = S[S.max_refusal == 25.0].set_index("target")
+    c = pd.read_csv(T / "stage_c_lowrank_k1.csv")
+    epoch_median = c.heldout_r2_own.median()
+    names = {"BCI": "Bio Capabilities Index", "VCT": "Virology", "WCB": "World-Class Biology",
+             "HPCT": "Human Pathogens", "MBCT": "Molecular Biology"}
+    order = S.sort_values("r2_lowrank").index
+    y = np.arange(len(order))
+    fig, a2 = plt.subplots(figsize=(8.8, 4.4))
+    a2.barh(y + 0.18, S.loc[order, "r2_lowrank"], height=0.34, color=S1, label="General capability")
+    a2.errorbar(S.loc[order, "r2_lowrank"], y + 0.18, xerr=[S.loc[order, "r2_lowrank"] - S.loc[order, "r2_lowrank_lo"],
+                S.loc[order, "r2_lowrank_hi"] - S.loc[order, "r2_lowrank"]], fmt="none", ecolor=INK2, elinewidth=0.8)
+    a2.barh(y - 0.18, S.loc[order, "r2_date"], height=0.34, color="#c9c9c9", label="Release date only")
+    for yi, t in zip(y, order):
+        a2.text(S.loc[t, "r2_lowrank_hi"] + 0.015, yi + 0.18, f"{S.loc[t, 'r2_lowrank']:.2f}", va="center", fontsize=9,
+                fontweight="bold", color=INK)
+        a2.text(S.loc[t, "r2_date"] + 0.015, yi - 0.18, f"{S.loc[t, 'r2_date']:.2f}", va="center", fontsize=8.5, color=INK2)
+    a2.axvline(epoch_median, color=INK, lw=1, ls=":")
+    a2.text(epoch_median + 0.01, len(order) - 0.45, f"typical Epoch benchmark ({epoch_median:.2f})", fontsize=7.5, color=INK, va="center")
+    a2.set_yticks(y); a2.set_yticklabels([names[t] for t in order], fontsize=10)
+    a2.set_xlim(0, 1); a2.set_ylim(-0.6, len(order) - 0.2)
+    a2.set_xlabel("Share of variation predicted (R²)", fontsize=10.5)
+    a2.legend(loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, fontsize=9, frameon=False,
+              title="Predicted from:", title_fontsize=9, alignment="left")
+    a2.tick_params(length=0)
+    for sp in ("top", "right", "left"):
+        a2.spines[sp].set_visible(False)
+    a2.grid(axis="x", color=GRID, lw=0.6); a2.set_axisbelow(True)
+    fig.suptitle("Every biology test is predicted far better than release date allows",
+                 x=0.02, y=0.99, ha="left", fontsize=13, fontweight="bold")
+    save(fig, "fig5b_securebio_predictability")
+
+
 METH = [("corr_proxy", "Best single proxy", S2), ("ridge", "Ridge regression", S3), ("lowrank_k1", "Low-rank (1 factor)", S1)]
 
 
@@ -308,6 +372,6 @@ def fig4():
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig5", fig5), ("fig3", fig3), ("fig4", fig4)]:
+    for name, fn in [("fig1", fig1), ("fig1b", fig1b), ("fig2", fig2), ("fig5", fig5), ("fig3", fig3), ("fig4", fig4), ("fig5a", fig5a), ("fig5b", fig5b)]:
         if which in (name, "all"):
             fn()
