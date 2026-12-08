@@ -2,7 +2,10 @@
 
 Pairs of held-out test models from the same fit (Stage D, observed sets drawn at random, low-rank 1-factor model)
 are compared on a benchmark neither had observed (kind="both": two estimates). Check (kind="mixed"): model A's real
-score against model B's estimate, i.e. one model measured and one estimated; the reader's gap is |real A - estimate B|. Pairs are binned by the absolute gap between the two ESTIMATES,
+score against model B's estimate, i.e. one model measured and one estimated; the reader's gap is |real A - estimate B|.
+Check (kind="new_vs_old", temporal scenario only): a brand-new model's estimate against the real score of an older
+model (released before the cut-off, i.e. one the fit was trained on).
+Estimates are capped at 0-100%, so two can tie; a tie gives the reader no ranking and counts as a coin flip (0.5). Pairs are binned by the absolute gap between the two ESTIMATES,
 and accuracy = share of pairs where the model estimated higher was actually higher (measured ties dropped).
 Uncertainty: 95% bootstrap interval resampling models (all pairs of a drawn model go with it).
 
@@ -20,10 +23,18 @@ BINS = [0, 5, 15, 100]
 LABELS = ["< 5 points", "5-15 points", "> 15 points"]
 N_BOOT, SEED = 500, 20261205
 
-R = pd.read_csv(T / "stage_d_predictions.csv.gz")
+def score(est_gap, true_gap):
+    """1 if the estimated order matches the real order, 0 if reversed, 0.5 if the estimates tie."""
+    return np.where(est_gap == 0, 0.5, (np.sign(est_gap) == np.sign(true_gap)).astype(float))
+
+
+X = pd.read_csv(ROOT / "data" / "processed" / "cohort_frontier.csv", index_col=0)
+meta = pd.read_csv(ROOT / "data" / "processed" / "group_meta.csv", index_col=0, parse_dates=["release_date"]).loc[X.index]
+OLD = X.index[meta.release_date < pd.Timestamp("2026-07-01")]
+R = pd.read_csv(T / "stage_d_predictions.csv.gz", low_memory=False)
 R = R[(R.method == "lowrank_k1") & (R.select == "random") & R.scenario.isin(["random", "temporal"])]
 rows = []
-for (sc, m, rep, fold), g in R.groupby(["scenario", "m", "rep", "fold"]):
+for (sc, m, rep, fold), g in R[R.m == 3].groupby(["scenario", "m", "rep", "fold"]):
     for b, gb in g.groupby("bench"):
         if len(gb) < 2:
             continue
@@ -33,12 +44,22 @@ for (sc, m, rep, fold), g in R.groupby(["scenario", "m", "rep", "fold"]):
         i, j = i[keep], j[keep]
         rows.append(pd.DataFrame(dict(kind="both", scenario=sc, m=m, bench=b, a=mod[i], b=mod[j],
                                       pgap=np.abs(p[i] - p[j]) * 100, tgap=np.abs(t[i] - t[j]) * 100,
-                                      correct=(np.sign(p[i] - p[j]) == np.sign(t[i] - t[j])).astype(float))))
+                                      correct=score(p[i] - p[j], t[i] - t[j]))))
         # mixed: both orders (A measured, B estimated) and (B measured, A estimated)
         for x, y in ((i, j), (j, i)):
             rows.append(pd.DataFrame(dict(kind="mixed", scenario=sc, m=m, bench=b, a=mod[x], b=mod[y],
                                           pgap=np.abs(t[x] - p[y]) * 100, tgap=np.abs(t[x] - t[y]) * 100,
-                                          correct=(np.sign(t[x] - p[y]) == np.sign(t[x] - t[y])).astype(float))))
+                                          correct=score(t[x] - p[y], t[x] - t[y]))))
+        if sc == "temporal":
+            old = X.loc[OLD, b].dropna()
+            to, mo = old.values, old.index.values
+            ii, jj = np.meshgrid(np.arange(len(to)), np.arange(len(t)), indexing="ij")
+            ii, jj = ii.ravel(), jj.ravel()
+            k = to[ii] != t[jj]
+            ii, jj = ii[k], jj[k]
+            rows.append(pd.DataFrame(dict(kind="new_vs_old", scenario=sc, m=m, bench=b, a=mo[ii], b=mod[jj],
+                                          pgap=np.abs(to[ii] - p[jj]) * 100, tgap=np.abs(to[ii] - t[jj]) * 100,
+                                          correct=score(to[ii] - p[jj], to[ii] - t[jj]))))
 D = pd.concat(rows, ignore_index=True)
 D["pbin"] = pd.cut(D.pgap, BINS, labels=LABELS, right=False)
 rng = np.random.default_rng(SEED)

@@ -112,7 +112,7 @@ def predict_all(D, train_rows, test_obs, rng, obs_rule, ks=(1, 3)):
     for k in ks:
         U, V, b = lowrank.fit(Z, k=k, lam=1.0, iters=100, seed=int(rng.integers(1e6)))
         Pz = lowrank.predict(U, V, b)
-        Ps = Pz * sd + mu
+        Ps = np.clip(Pz * sd + mu, 0, 1)  # scores are fractions correct: an estimate can't leave 0-100%
         lo = hi = None
         if len(cal_hidden) >= 20:
             cr, cc = cal_hidden[:, 0], cal_hidden[:, 1]
@@ -149,8 +149,8 @@ def predict_all(D, train_rows, test_obs, rng, obs_rule, ks=(1, 3)):
                 Pr[i, t] = rg.predict(A[i:i + 1, js])[0]
             else:
                 Pr[i, t] = np.nan  # recorded as fallback, then filled with the mean
-    out["corr_proxy"] = (Pc, None, None)
-    out["ridge"] = (Pr, None, None)
+    out["corr_proxy"] = (np.clip(Pc, 0, 1), None, None)
+    out["ridge"] = (np.clip(Pr, 0, 1), None, None)
     return out
 
 
