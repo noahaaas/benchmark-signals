@@ -186,10 +186,10 @@ def fig5():
                 S.loc[order, "r2_lowrank_hi"] - S.loc[order, "r2_lowrank"]], fmt="none", ecolor=INK2, elinewidth=0.8)
     a2.barh(y - 0.18, S.loc[order, "r2_date"], height=0.34, color="#c9c9c9", label="Predicted from model release date only")
     a2.axvline(epoch_median, color=INK, lw=1, ls=":")
-    a2.text(epoch_median + 0.01, len(order) - 0.45, f"typical Epoch benchmark ({epoch_median:.2f})", fontsize=7.5, color=INK)
+    a2.text(epoch_median - 0.01, -0.62, f"typical Epoch\nbenchmark ({epoch_median:.2f})", fontsize=7.5, color=INK, ha="right", va="bottom")
     a2.set_yticks(y); a2.set_yticklabels([f"{names[t]}  (n={int(S.loc[t, 'n'])})" for t in order], fontsize=8.5)
-    a2.set_xlim(0, 1); a2.set_xlabel("Held-out R² (share of variation predicted)")
-    a2.legend(loc="lower right", fontsize=7.5, frameon=False)
+    a2.set_xlim(0, 1); a2.set_ylim(-0.7, len(order) - 0.4); a2.set_xlabel("Held-out R² (share of variation predicted)")
+    a2.legend(loc="upper center", bbox_to_anchor=(0.45, -0.12), ncol=2, fontsize=7.5, frameon=False)
     a2.set_title("B. How predictable is each SecureBio measure?", loc="left", fontsize=10.5, fontweight="bold")
     for ax in (a1, a2):
         ax.tick_params(length=0)
