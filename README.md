@@ -1,5 +1,7 @@
 # Thirty Benchmarks, How Many Signals?
 
+**Full write-up:** [docs/research_note.md](docs/research_note.md) ("Thirty Benchmarks, How Many Signals?").
+
 An independent analysis of redundancy, unique information and proxy coverage in AI benchmark scores,
 using the Epoch AI Benchmarking Hub (download of 5 December 2026).
 
